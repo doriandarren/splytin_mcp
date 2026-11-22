@@ -1,8 +1,8 @@
 import os
 import json
 
+from gen.python_django.to_create_project.postman.helpers.helper_dj_postman import HelperDjPostman
 from helpers.helper_file import HelperFile
-from gen.php_laravel.to_create_project.helpers.postman.helper_laravel_postman import HelperLaravelPostman
 from helpers.helper_print import dd
 
 
@@ -14,14 +14,14 @@ class LaravelPostman:
         """
 
         folder_path = os.path.join(full_path, "public", "SCRIPTS")
-        
 
-        collection = HelperLaravelPostman.build_collection(
+
+        collection = HelperDjPostman.build_collection(
             project_name=project_name,
             domain_name=domain_name,
             password=password
         )
-        
+
 
         content = json.dumps(
             collection,
@@ -35,8 +35,3 @@ class LaravelPostman:
             file_name=f"API-{project_name}.postman.collection.json",
             content=content
         )
-        
-        
-        
-
-

@@ -8,7 +8,7 @@ from gen.php_laravel.to_create_project.auth.laravel_module_auth import LaravelMo
 from gen.php_laravel.to_create_project.laravel_spatie import LaravelSpatie
 from gen.php_laravel.to_create_project.modules.laravel_module_dev import LaravelModuleDev
 from gen.php_laravel.to_create_project.modules.laravel_module_dashboard import LaravelModuleDashboard
-from gen.php_laravel.to_create_project.scripts.laravel_postman import LaravelPostman
+from gen.php_laravel.to_create_project.scripts.postman.laravel_postman import LaravelPostman
 from gen.php_laravel.to_create_project.shared.laravel_shared import LaravelShared
 from gen.php_laravel.to_create_project.updates.laravel_update_route_api_php import LaravelUpdateRouteApiPhp
 from gen.php_laravel.to_create_project.utilities.laravel_utilities import LaravelUtilities
@@ -62,7 +62,7 @@ from gen.python_django.to_create_project.dj_postgres import DjPostgre
 from gen.python_django.to_create_project.dj_django import DjDjango
 from gen.python_django.to_create_project.dj_env import DjEnv
 from gen.python_django.to_create_project.dj_gitignore import DjIgnore
-from gen.python_django.to_create_project.dj_postman import DjPostman
+from gen.python_django.to_create_project.postman.dj_postman import DjPostman
 from gen.python_django.to_create_project.dj_requirements_txt import DjRequirementsTxt
 from gen.python_django.to_create_project.dj_command_line import DjCommandLine
 from gen.python_django.to_create_project.dj_passenger_wsgi import DjPassengerWSGI
@@ -476,6 +476,7 @@ def create_php_project_service(
         generate_exception_handler_response
     )
 
+    # Variables
     full_path = _full_path(project_path, project_name)
     domain_name = HelperDjDomain.helper_domain_name(project_name)
     password = os.getenv("PASSWORD", "")
@@ -490,7 +491,7 @@ def create_php_project_service(
     obj.invoke(full_path)
     
     
-    # FpdfMerge
+    # FPDFMerge
     obj = LaravelFpdfMerge()
     obj.invoke(full_path)
     
@@ -537,8 +538,6 @@ def create_php_project_service(
     # Shared
     obj = LaravelShared()
     obj.invoke(full_path)
-    
-    
     
     
     

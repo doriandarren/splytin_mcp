@@ -1,11 +1,10 @@
 import json
 
-from gen.php_laravel.to_create_project.helpers.postman.helper_laravel_postman_crud import HelperLaravelPostmanCrud
+from gen.python_django.to_create_project.postman.helpers.helper_dj_postman_crud import HelperDjPostmanCrud
 
 
-class HelperLaravelPostmanFixed:
-    
-    
+class HelperDjPostmanFixed:
+
     @staticmethod
     def create_info(project_name: str) -> dict:
         """
@@ -295,8 +294,8 @@ class HelperLaravelPostmanFixed:
             },
             "response": []
         }
-        
-    
+
+
     @staticmethod
     def create_dev() -> dict:
         """
@@ -326,9 +325,9 @@ class HelperLaravelPostmanFixed:
                 }
             ]
         }
-        
-    
-    
+
+
+
     @staticmethod
     def create_dashboards() -> dict:
         """
@@ -338,7 +337,7 @@ class HelperLaravelPostmanFixed:
         return {
             "name": "Dashboards",
             "item": [
-                HelperLaravelPostmanCrud.create_index(
+                HelperDjPostmanCrud.create_index(
                     endpoint="dashboards",
                     filters=[]
                 )

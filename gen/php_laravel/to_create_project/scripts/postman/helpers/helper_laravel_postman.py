@@ -1,5 +1,5 @@
-from gen.php_laravel.to_create_project.helpers.postman.helper_laravel_postman_crud import HelperLaravelPostmanCrud
-from gen.php_laravel.to_create_project.helpers.postman.helper_laravel_postman_fixed import HelperLaravelPostmanFixed
+from gen.php_laravel.to_create_project.scripts.postman.helpers.helper_laravel_postman_crud import HelperLaravelPostmanCrud
+from gen.php_laravel.to_create_project.scripts.postman.helpers.helper_laravel_postman_fixed import HelperLaravelPostmanFixed
 
 
 class HelperLaravelPostman:
@@ -390,7 +390,87 @@ class HelperLaravelPostman:
                             ]
                         ]
                     ]
+                ),
+                
+                
+                # Countries
+                HelperLaravelPostman.create_crud(
+                    name="Countries",
+                    endpoint="countries",
+                    attributes={
+                        "common_name": "Spain",
+                        "iso_name": "Spain",
+                        "code_alpha_2": "ES",
+                        "code_alpha_3": "ESP",
+                        "numerical_code": "724",
+                        "phone_code": "34"
+                    },
+                    filters=[
+                        {
+                            "key": "include",
+                            "value": "",
+                            "disabled": True
+                        },
+                        {
+                            "key": "filter[common_name]",
+                            "value": "Spain",
+                            "disabled": True
+                        },
+                        {
+                            "key": "filter[iso_name]",
+                            "value": "Spain",
+                            "disabled": True
+                        },
+                        {
+                            "key": "filter[code_alpha_2]",
+                            "value": "ES",
+                            "disabled": True
+                        },
+                        {
+                            "key": "filter[code_alpha_3]",
+                            "value": "ESP",
+                            "disabled": True
+                        },
+                        {
+                            "key": "filter[numerical_code]",
+                            "value": "724",
+                            "disabled": True
+                        },
+                        {
+                            "key": "filter[phone_code]",
+                            "value": "34",
+                            "disabled": True
+                        },
+                        {
+                            "key": "filter[created_at]",
+                            "value": "2026-08-01,2026-09-20",
+                            "disabled": True
+                        },
+                        {
+                            "key": "filter[updated_at]",
+                            "value": "2026-08-01,2026-09-20",
+                            "disabled": True
+                        },
+                        *[
+                            {
+                                "key": "sort",
+                                "value": field,
+                                "disabled": True
+                            }
+                            for field in [
+                                "common_name",
+                                "iso_name",
+                                "code_alpha_2",
+                                "code_alpha_3",
+                                "numerical_code",
+                                "phone_code",
+                                "created_at",
+                                "updated_at"
+                            ]
+                        ]
+                    ]
                 )
+                
             ]
         }
     

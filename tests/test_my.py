@@ -1,7 +1,7 @@
 import os
 
 from dotenv import load_dotenv
-from gen.php_laravel.to_create_project.scripts.laravel_postman import LaravelPostman
+from gen.php_laravel.to_create_project.scripts.postman.laravel_postman import LaravelPostman
 from helpers.helper_string import normalize_project_name
 
 
