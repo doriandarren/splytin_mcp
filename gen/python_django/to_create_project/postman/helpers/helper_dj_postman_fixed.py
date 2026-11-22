@@ -74,7 +74,7 @@ class HelperDjPostmanFixed:
                                 }
                             }
                         },
-                        "url": "{{base_url}}auth/forgot-password"
+                        "url": "{{base_url}}auth/forgot-password/"
                     },
                     "response": []
                 },
@@ -111,7 +111,7 @@ class HelperDjPostmanFixed:
                                 }
                             }
                         },
-                        "url": "{{base_url}}auth/reset-password"
+                        "url": "{{base_url}}auth/reset-password/"
                     },
                     "response": []
                 }
@@ -176,7 +176,7 @@ class HelperDjPostmanFixed:
                                 }
                             }
                         },
-                        "url": "{{base_url}}auth/register",
+                        "url": "{{base_url}}auth/register/",
                         "description": "Registra un usuario y guarda el token recibido en {{token_api}}."
                     },
                     "response": []
@@ -237,7 +237,7 @@ class HelperDjPostmanFixed:
                         }
                     }
                 },
-                "url": "{{base_url}}auth/login"
+                "url": "{{base_url}}auth/login/"
             },
             "response": []
         }
@@ -260,10 +260,10 @@ class HelperDjPostmanFixed:
                     },
                     {
                         "key": "Authorization",
-                        "value": "Bearer {{token_api}}"
+                        "value": "Token {{token_api}}"
                     }
                 ],
-                "url": "{{base_url}}auth/user"
+                "url": "{{base_url}}auth/user/"
             },
             "response": []
         }
@@ -287,10 +287,10 @@ class HelperDjPostmanFixed:
                     },
                     {
                         "key": "Authorization",
-                        "value": "Bearer {{token_api}}"
+                        "value": "Token {{token_api}}"
                     }
                 ],
-                "url": "{{base_url}}auth/logout"
+                "url": "{{base_url}}auth/logout/"
             },
             "response": []
         }
@@ -310,7 +310,7 @@ class HelperDjPostmanFixed:
                     "request": {
                         "method": "GET",
                         "header": [],
-                        "url": "{{base_url}}dev/test"
+                        "url": "{{base_url}}dev/test/"
                     },
                     "response": []
                 },
@@ -319,7 +319,7 @@ class HelperDjPostmanFixed:
                     "request": {
                         "method": "GET",
                         "header": [],
-                        "url": "{{base_url}}dev/execute"
+                        "url": "{{base_url}}dev/execute/"
                     },
                     "response": []
                 }
@@ -338,7 +338,7 @@ class HelperDjPostmanFixed:
             "name": "Dashboards",
             "item": [
                 HelperDjPostmanCrud.create_index(
-                    endpoint="dashboards",
+                    endpoint="dashboards/",
                     filters=[]
                 )
             ]

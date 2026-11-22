@@ -3,7 +3,7 @@ import os
 import uuid
 
 from helpers.helper_file import HelperFile
-from gen.python_django.helpers.helper_dj_postman_fields import HelperDjPostmanFields
+from gen.python_django.to_create_module_crud.helpers.helper_dj_postman_fields import HelperDjPostmanFields
 
 
 class DjCrudApiPostman:
@@ -25,7 +25,7 @@ class DjCrudApiPostman:
         Genera la colección Postman del módulo CRUD.
         """
 
-        folder_path = os.path.join(full_path, "SCRIPTS")
+        folder_path = os.path.join(full_path, "public", "SCRIPTS")
 
         # Encabezados JSON:API
         headers = [

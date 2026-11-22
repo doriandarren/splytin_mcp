@@ -1,6 +1,6 @@
 import os
 from helpers.helper_file import HelperFile
-from gen.python_django.helpers.helper_dj_seeder import HelperDjSeeder
+from gen.python_django.to_create_module_crud.helpers.helper_dj_seeder import HelperDjSeeder
 
 
 class DjCrudApiSeeder:

@@ -21,12 +21,12 @@ class HelperDjPostmanCrud:
                     },
                     {
                         "key": "Authorization",
-                        "value": "Bearer {{token_api}}"
+                        "value": "Token {{token_api}}"
                     }
                 ],
                 "url": {
-                    "raw": f"{{{{base_url}}}}{endpoint}",
-                    "host": [f"{{{{base_url}}}}{endpoint}"],
+                    "raw": f"{{{{base_url}}}}{endpoint}/",
+                    "host": [f"{{{{base_url}}}}{endpoint}/"],
                     "query": filters or []
                 }
             },
@@ -53,10 +53,10 @@ class HelperDjPostmanCrud:
                     },
                     {
                         "key": "Authorization",
-                        "value": "Bearer {{token_api}}"
+                        "value": "Token {{token_api}}"
                     }
                 ],
-                "url": f"{{{{base_url}}}}{endpoint}/1"
+                "url": f"{{{{base_url}}}}{endpoint}/1/"
             },
             "response": []
         }
@@ -95,7 +95,7 @@ class HelperDjPostmanCrud:
                     },
                     {
                         "key": "Authorization",
-                        "value": "Bearer {{token_api}}"
+                        "value": "Token {{token_api}}"
                     }
                 ],
                 "body": {
@@ -111,7 +111,7 @@ class HelperDjPostmanCrud:
                         }
                     }
                 },
-                "url": f"{{{{base_url}}}}{endpoint}"
+                "url": f"{{{{base_url}}}}{endpoint}/"
             },
             "response": []
         }
@@ -150,7 +150,7 @@ class HelperDjPostmanCrud:
                     },
                     {
                         "key": "Authorization",
-                        "value": "Bearer {{token_api}}"
+                        "value": "Token {{token_api}}"
                     }
                 ],
                 "body": {
@@ -166,7 +166,7 @@ class HelperDjPostmanCrud:
                         }
                     }
                 },
-                "url": f"{{{{base_url}}}}{endpoint}/1"
+                "url": f"{{{{base_url}}}}{endpoint}/1/"
             },
             "response": []
         }
@@ -189,10 +189,10 @@ class HelperDjPostmanCrud:
                     },
                     {
                         "key": "Authorization",
-                        "value": "Bearer {{token_api}}"
+                        "value": "Token {{token_api}}"
                     }
                 ],
-                "url": f"{{{{base_url}}}}{endpoint}/1"
+                "url": f"{{{{base_url}}}}{endpoint}/1/"
             },
             "response": []
         }
