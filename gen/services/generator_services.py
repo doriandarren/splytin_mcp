@@ -12,6 +12,7 @@ from gen.php_laravel.to_create_project.scripts.postman.laravel_postman import La
 from gen.php_laravel.to_create_project.shared.laravel_shared import LaravelShared
 from gen.php_laravel.to_create_project.updates.laravel_update_route_api_php import LaravelUpdateRouteApiPhp
 from gen.php_laravel.to_create_project.utilities.laravel_utilities import LaravelUtilities
+from gen.python_django.to_create_project.postman.dj_postman import DjPostman
 from helpers.helper_columns import HelperColumns
 from gen.php_laravel.to_create_project.laravel_batch_processes import LaravelBatchProcesses
 from gen.php_laravel.to_create_project.laravel_enums import LaravelEnums
@@ -62,7 +63,6 @@ from gen.python_django.to_create_project.dj_postgres import DjPostgre
 from gen.python_django.to_create_project.dj_django import DjDjango
 from gen.python_django.to_create_project.dj_env import DjEnv
 from gen.python_django.to_create_project.dj_gitignore import DjIgnore
-from gen.python_django.to_create_project.postman.dj_postman import DjPostman
 from gen.python_django.to_create_project.dj_requirements_txt import DjRequirementsTxt
 from gen.python_django.to_create_project.dj_command_line import DjCommandLine
 from gen.python_django.to_create_project.dj_passenger_wsgi import DjPassengerWSGI
@@ -105,8 +105,8 @@ def create_python_django_project_service(
 
     full_path = _full_path(project_path, project_name)
     project_name_format = normalize_project_name(project_name)
-    
     domain_name = HelperDjDomain.helper_domain_name(project_name)
+    password = os.getenv("PASSWORD", "")
     
     
     # CommandLine & return venv_python
@@ -290,7 +290,7 @@ def create_python_django_project_service(
     
     # Postman
     obj = DjPostman()
-    obj.invoke(full_path, project_name, domain_name)
+    obj.invoke(full_path, project_name, domain_name, password)
     
     
     # Api - Response

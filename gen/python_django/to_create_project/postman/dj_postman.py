@@ -6,7 +6,7 @@ from helpers.helper_file import HelperFile
 from helpers.helper_print import dd
 
 
-class LaravelPostman:
+class DjPostman:
 
     def invoke(self, full_path, project_name, domain_name, password):
         """
