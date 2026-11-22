@@ -1,6 +1,6 @@
 
 from gen.python_django.helpers.helper_dj_file import helper_append_content
-from gen.python_django.helpers.helper_dj_model_fields import HelperDjModelFields
+from gen.python_django.to_create_module_crud.helpers.helper_dj_model_fields import HelperDjModelFields
 from helpers.helper_print import print_green 
 
 
