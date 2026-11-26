@@ -1,6 +1,3 @@
-from warnings import deprecated
-
-
 class HelperColumns:
     
     @staticmethod

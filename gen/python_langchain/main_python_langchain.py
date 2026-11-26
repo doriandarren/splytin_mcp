@@ -10,7 +10,7 @@ class MainPythonLangchain:
 
         while True:
             clear_screen()
-            HelperPrint.print_header("MainPythonLangchain")
+            HelperPrint.print_header("PYTHON LANGCHAIN")
 
             str_input = menu_list(
                 "¿Qué quieres crear?: ",
