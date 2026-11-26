@@ -1,6 +1,6 @@
 import os
 from dotenv import load_dotenv
-from helpers.helper_print import input_with_validation
+from helpers.helper_print import HelperPrint
 from helpers.helper_menu import pause
 from gen.services.generator_services import create_python_django_project_service
 
@@ -18,16 +18,16 @@ def start_project_python_django():
 
 
     # Inputs
-    project_name = input_with_validation(
+    project_name = HelperPrint.input_with_validation(
         f"Nombre del proyecto",
         default_project_name
     )
-    project_path = input_with_validation(
+    project_path = HelperPrint.input_with_validation(
         f"Ruta del proyecto",
         default_path
     )
     
-    app_name = input_with_validation(
+    app_name = HelperPrint.input_with_validation(
         f"Nombre de la aplicación principal",
         default_app_name
     )

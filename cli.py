@@ -1,6 +1,7 @@
 import sys
 import os
 
+from gen.python_langchain.main_python_langchain import MainPythonLangchain
 from gen.react_ts.main_react_ts import MainReactTs
 
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -34,6 +35,7 @@ def start():
             {"name": "React", "value": "react"},
             {"name": "React TS", "value": "react_ts"},
             {"name": "Python Django", "value": "python_django"},
+            {"name": "Python Langchain", "value": "python_langchain"},
             {"name": "Kotlin", "value": "kotlin"},
             {"name": "Salir", "value": "salir"},
         ])
@@ -51,6 +53,9 @@ def start():
                 main_react()
             case "react_ts":
                 obj = MainReactTs()
+                obj.invoke()
+            case "python_langchain":
+                obj = MainPythonLangchain()
                 obj.invoke()
             case "python_django":
                 main_python_django()
