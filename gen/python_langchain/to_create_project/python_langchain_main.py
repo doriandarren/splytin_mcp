@@ -15,9 +15,36 @@ class PythonLangchainMain:
         plural_name_snake
     ):
         self.create_init(full_path, plural_name_snake)
-        self.create_cli(full_path, singular_name, plural_name, singular_first_camel, plural_first_camel, singular_name_snake, plural_name_snake)
-        self.create_start(full_path, singular_name, plural_name, singular_first_camel, plural_first_camel, singular_name_snake, plural_name_snake)
-        self.create_todo_md(full_path, singular_name, plural_name, singular_first_camel, plural_first_camel, singular_name_snake, plural_name_snake)
+        
+        self.create_cli(
+            full_path, 
+            singular_name, 
+            plural_name, 
+            singular_first_camel, 
+            plural_first_camel, 
+            singular_name_snake, 
+            plural_name_snake
+        )
+        
+        self.create_start(
+            full_path, 
+            singular_name, 
+            plural_name, 
+            singular_first_camel, 
+            plural_first_camel, 
+            singular_name_snake, 
+            plural_name_snake
+        )
+        
+        self.create_todo_md(
+            full_path, 
+            singular_name, 
+            plural_name, 
+            singular_first_camel, 
+            plural_first_camel, 
+            singular_name_snake, 
+            plural_name_snake
+        )
     
 
 
@@ -57,7 +84,8 @@ class PythonLangchainMain:
 
         folder_path = os.path.join(full_path, plural_name_snake)
 
-        content = f'''from {plural_name_snake}.{singular_name_snake}_start import {singular_name}Start
+        content = f'''# {plural_name_snake}/cli.py
+from {plural_name_snake}.{singular_name_snake}_start import {singular_name}Start
 
 class Cli:
 
@@ -98,7 +126,7 @@ if __name__ == '__main__':
 
         folder_path = os.path.join(full_path, plural_name_snake)
 
-        content = f'''
+        content = f'''# {plural_name_snake}/{singular_name_snake}_start.py
 from {plural_name_snake}.config.settings import Settings
 from {plural_name_snake}.helpers.helper_{singular_name_snake} import Helper{singular_name}
 from {plural_name_snake}.llm.ollama_client import OllamaClient

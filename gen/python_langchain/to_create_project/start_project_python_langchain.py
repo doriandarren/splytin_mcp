@@ -1,10 +1,17 @@
 import os
 from dotenv import load_dotenv
 from gen.python_django.helpers.helper_dj_virtual_env import HelperDjVirtualEnv
+from gen.python_langchain.to_create_project.python_langchain_by_command_line import PythonLangchainByCommandLine
+from gen.python_langchain.to_create_project.python_langchain_install_package import PythonLangchainInstallPackage
 from gen.python_langchain.to_create_project.python_langchain_main import PythonLangchainMain
+from gen.python_langchain.to_create_project.python_langchain_ollama import PythonLangchainOllama
+from gen.python_langchain.to_create_project.python_langchain_prompts import PythonLangchainPrompts
+from gen.python_langchain.to_create_project.python_langchain_readme import PythonLangchainReadme
+from gen.python_langchain.to_create_project.python_langchain_setting import PythonLangchainSetting
+from gen.python_langchain.to_create_project.python_langchain_storage import PythonLangchainStorage
 from helpers.helper_menu import pause
 from helpers.helper_print import HelperPrint
-from helpers.helper_string import HelperString
+
 
 load_dotenv()
 
@@ -12,8 +19,8 @@ load_dotenv()
 class StartProjectPythonLangchain:
     def invoke(self):
         # Defaults
-        default_main_singular_app = 'src'
-        default_main_plural_app = 'srcs'
+        default_main_singular_app = 'document'
+        default_main_plural_app = 'documents'
         
         
         default_path = os.getenv("DEFAULT_PATH_PROJECT_PYTHON_LANGCHAIN")
@@ -52,14 +59,16 @@ class StartProjectPythonLangchain:
         singular_name_snake = HelperPrint.camel_to_snake(singular_name)
         plural_name_snake = HelperPrint.camel_to_snake(plural_name)
 
-        # Load virtualenv
-        # venv_python = HelperDjVirtualEnv.get_venv_python(full_path)
-        # manage_py_path = os.path.join(full_path, "manage.py")
+
+        obj = PythonLangchainByCommandLine()
+        venv_python = obj.invoke(full_path)
+        
+        obj = PythonLangchainInstallPackage()
+        obj.invoke(full_path, venv_python)
         
         
-        # TODO llamadas a las funciones
-        # obj = PythonLangchainByCommandLine()
-        # obj.invoke(full_path)
+        obj = PythonLangchainReadme()
+        obj.invoke(full_path)
         
         
         obj = PythonLangchainMain()
@@ -72,6 +81,48 @@ class StartProjectPythonLangchain:
             singular_name_snake,
             plural_name_snake
         )
+        
+        
+        obj = PythonLangchainSetting()
+        obj.invoke(
+            full_path,
+            singular_name,
+            plural_name,
+            singular_first_camel,
+            plural_first_camel,
+            singular_name_snake,
+            plural_name_snake
+        )
+        
+        
+        obj = PythonLangchainOllama()
+        obj.invoke(
+            full_path,
+            singular_name,
+            plural_name,
+            singular_first_camel,
+            plural_first_camel,
+            singular_name_snake,
+            plural_name_snake
+        )
+        
+        
+        obj = PythonLangchainPrompts()
+        obj.invoke(
+            full_path,
+            singular_name,
+            plural_name,
+            singular_first_camel,
+            plural_first_camel,
+            singular_name_snake,
+            plural_name_snake
+        )
+        
+        
+        obj = PythonLangchainStorage()
+        obj.invoke(full_path)
+        
+        
 
         pause()
         
