@@ -1,0 +1,82 @@
+import os
+from helpers.helper_file import HelperFile
+
+
+class PythonLangchainEnv:
+    
+    
+    def invoke(self, full_path):
+        self.create_env(full_path)
+        self.create_env_example(full_path)
+    
+
+    def create_env(self, full_path):
+        """
+        Genera el archivo.
+        """
+
+        folder_path = os.path.join(full_path)
+
+        content = r'''##-------------
+# SETTINGS
+##-------------
+OLLAMA_BASE_URL=http://127.0.0.1:11434
+# OLLAMA_BASE_URL=http://192.168.1.100:11434
+# OLLAMA_BASE_URL=http://192.168.1.111:11434
+
+
+##-------------
+## MODELS
+##-------------
+OLLAMA_MODEL=gpt-oss:20b
+#OLLAMA_MODEL=llama3:latest
+#OLLAMA_MODEL=qwen2.5-coder:7b
+
+
+##-------------
+## TEMPERATURE
+##-------------
+OLLAMA_TEMPERATURE=0
+
+'''
+
+        # Crear el archivo
+        HelperFile.write(
+            folder_path=folder_path,
+            file_name=".env",
+            content=content
+        )
+    
+    
+    
+    
+    def create_env_example(self, full_path):
+        """
+        Genera el archivo.
+        """
+
+        folder_path = os.path.join(full_path)
+
+        content = r'''##-------------
+# SETTINGS
+##-------------
+OLLAMA_BASE_URL=http://localhost:11434
+
+##-------------
+## MODELS
+##-------------
+OLLAMA_MODEL=llama3:latest
+#OLLAMA_MODEL=gpt-oss:20b
+
+##-------------
+## TEMPERATURE
+##-------------
+OLLAMA_TEMPERATURE=0
+'''
+
+        # Crear el archivo
+        HelperFile.write(
+            folder_path=folder_path,
+            file_name=".env.example",
+            content=content
+        )

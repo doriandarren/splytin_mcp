@@ -17,7 +17,6 @@ class PythonLangchainReadme:
 
 ```sh
 python -m cli
-python -m cron
 ```
 
 # Mostrar tree

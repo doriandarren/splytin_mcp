@@ -128,41 +128,50 @@ if __name__ == '__main__':
 
         content = f'''# {plural_name_snake}/{singular_name_snake}_start.py
 from {plural_name_snake}.config.settings import Settings
-from {plural_name_snake}.helpers.helper_{singular_name_snake} import Helper{singular_name}
 from {plural_name_snake}.llm.ollama_client import OllamaClient
-from {plural_name_snake}.prompts.invoice_prompt import InvoicePrompt
+from {plural_name_snake}.prompts.chat_prompt import ChatPrompt
 
 
 class {singular_name}Start:
 
     def invoke(self):
         """
-        Lee y analiza un documento.
+        Inicia la ejecución del módulo de IA.
         """
 
         try:
 
             settings = Settings()
 
-            print(f"Documento: {{settings.document_path}}")
             print(f"Modelo: {{settings.model}}")
+            print("Escribe 'exit' para salir.")
+            print("Escribe 'clear' para limpiar el historial.")
 
-            images = Helper{singular_name}.read(
-                settings.document_path
-            )
-
-            print(f"Imágenes disponibles: {{len(images)}}")
-
-            prompt = InvoicePrompt.invoke()
+            prompt = ChatPrompt.invoke()
 
             client = OllamaClient()
 
-            response = client.invoke(
-                question=prompt,
-                images=images
-            )
+            while True:
 
-            print(response.model_dump_json(indent=4))
+                question = input("\\nUsuario: ").strip()
+
+                if not question:
+                    continue
+
+                if question.lower() == "exit":
+                    break
+
+                if question.lower() == "clear":
+                    client.clear_history()
+                    print("Historial eliminado.")
+                    continue
+
+                response = client.invoke(
+                    prompt=prompt,
+                    question=question
+                )
+
+                print(f"\\nIA: {{response}}")
 
         except Exception as e:
 

@@ -102,8 +102,8 @@ class Settings:
         )
 
         self.model = os.getenv(
-            "OLLAMA_DOCUMENT_MODEL",
-            "gemma3:12b"
+            "OLLAMA_MODEL",
+            "llama3:latest"
         )
 
         self.temperature = float(
