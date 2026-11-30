@@ -10,6 +10,7 @@ from gen.python_langchain.to_create_project.python_langchain_prompts import Pyth
 from gen.python_langchain.to_create_project.python_langchain_readme import PythonLangchainReadme
 from gen.python_langchain.to_create_project.python_langchain_setting import PythonLangchainSetting
 from gen.python_langchain.to_create_project.python_langchain_storage import PythonLangchainStorage
+from gen.python_langchain.to_create_project.tools.python_langchain_tools import PythonLangchainTools
 from helpers.helper_menu import pause
 from helpers.helper_print import HelperPrint
 
@@ -140,6 +141,21 @@ class StartProjectPythonLangchain:
         # Storage
         obj = PythonLangchainStorage()
         obj.invoke(full_path, plural_name_snake)
+        
+        
+        
+        # Tools
+        obj = PythonLangchainTools()
+        obj.invoke(
+            full_path,
+            singular_name,
+            plural_name,
+            singular_first_camel,
+            plural_first_camel,
+            singular_name_snake,
+            plural_name_snake
+        )
+        
         
         
 

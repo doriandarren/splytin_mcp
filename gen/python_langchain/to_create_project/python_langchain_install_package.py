@@ -21,6 +21,8 @@ class PythonLangchainInstallPackage:
             "langchain-ollama",
             "ddgs",
             "python-dotenv",
+            "rich",
+            "prompt-toolkit"
         ]
 
         HelperPrint.run_command(

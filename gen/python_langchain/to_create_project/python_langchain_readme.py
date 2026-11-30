@@ -115,6 +115,7 @@ python -m pip install -U ddgs                          # Búsquedas en Internet 
 # UTILIDADES
 # ============================================
 python -m pip install rich                             # Colores, tablas y paneles en terminal
+python -m pip install prompt-toolkit                   # Ejecucion multilineas en el terminal
 python -m pip install python-dotenv                    # Gestionar variables de entorno (.env)
 
 # ============================================

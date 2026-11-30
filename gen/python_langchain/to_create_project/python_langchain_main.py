@@ -127,10 +127,22 @@ if __name__ == '__main__':
         folder_path = os.path.join(full_path, plural_name_snake)
 
         content = f'''# {plural_name_snake}/{singular_name_snake}_start.py
+from dotenv import load_dotenv
 from {plural_name_snake}.config.settings import Settings
 from {plural_name_snake}.llm.ollama_client import OllamaClient
 from {plural_name_snake}.prompts.chat_prompt import ChatPrompt
 
+from prompt_toolkit import PromptSession
+from prompt_toolkit.history import InMemoryHistory
+
+from rich.console import Console
+from rich.panel import Panel
+from rich.markdown import Markdown
+
+
+
+# Env
+load_dotenv()
 
 class {singular_name}Start:
 
@@ -139,13 +151,23 @@ class {singular_name}Start:
         Inicia la ejecución del módulo de IA.
         """
 
+        console = Console()
+
+        session = PromptSession(
+            multiline=True,
+            history=InMemoryHistory(),
+        )
+
         try:
 
             settings = Settings()
 
-            print(f"Modelo: {{settings.model}}")
-            print("Escribe 'exit' para salir.")
-            print("Escribe 'clear' para limpiar el historial.")
+            console.print("[bold cyan]=== Documents IA ===[/bold cyan]")
+            console.print(f"Modelo: {{settings.model}}")
+            console.print("Escribe 'exit' para salir.")
+            console.print("Escribe 'clear' para limpiar el historial.")
+            console.print("Enter: nueva línea.")
+            console.print("Esc + Enter: enviar pregunta.")
 
             prompt = ChatPrompt.invoke()
 
@@ -153,29 +175,49 @@ class {singular_name}Start:
 
             while True:
 
-                question = input("\\nUsuario: ").strip()
+                try:
 
-                if not question:
+                    question = session.prompt("\\nUsuario: ").strip()
+
+                    if not question:
+                        continue
+
+                    if question.lower() == "exit":
+                        break
+
+                    if question.lower() == "clear":
+                        client.clear_history()
+                        console.print("Historial eliminado.", style="yellow")
+                        continue
+
+                    response = client.invoke(
+                        prompt=prompt,
+                        question=question
+                    )
+
+                    console.print(
+                        Panel(
+                            Markdown(str(response)),
+                            title="IA",
+                            border_style="green",
+                        )
+                    )
+
+                except KeyboardInterrupt:
+
                     continue
 
-                if question.lower() == "exit":
+                except EOFError:
+
                     break
 
-                if question.lower() == "clear":
-                    client.clear_history()
-                    print("Historial eliminado.")
-                    continue
+                except Exception as e:
 
-                response = client.invoke(
-                    prompt=prompt,
-                    question=question
-                )
-
-                print(f"\\nIA: {{response}}")
+                    console.print(f"Error: {{e}}", style="red")
 
         except Exception as e:
 
-            print(f"Error: {{e}}")
+            console.print(f"Error: {{e}}", style="red")
 
 '''
 
