@@ -167,7 +167,7 @@ class {singular_name}Start:
             console.print("Escribe 'exit' para salir.")
             console.print("Escribe 'clear' para limpiar el historial.")
             console.print("Enter: nueva línea.")
-            console.print("Esc + Enter: enviar pregunta.")
+            console.print("Option (⌥) + Enter: enviar pregunta.")
 
             prompt = ChatPrompt.invoke()
 
