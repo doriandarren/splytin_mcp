@@ -4,14 +4,14 @@ from helpers.helper_file import HelperFile
 
 class PythonLangchainReadme:
 
-    def invoke(self, full_path):
+    def invoke(self, full_path, project_name):
         """
         Genera el archivo.
         """
 
         folder_path = os.path.join(full_path)
 
-        content = r'''# Project
+        content = r'''# __PROJECT_NAME__
 
 ## Ejecutar proyecto
 
@@ -118,31 +118,47 @@ python -m pip install rich                             # Colores, tablas y panel
 python -m pip install prompt-toolkit                   # Ejecucion multilineas en el terminal
 python -m pip install python-dotenv                    # Gestionar variables de entorno (.env)
 
+```
+
+
+## Cron
+
+```sh
+
 # ============================================
-# AUTOMATIZACIÓN
+# AUTOMATIZACIÓN - CRON
 # ============================================
 python -m pip install schedule                         # Programar tareas automáticas
 
+```
+
+
+## Base datos
+
+```sh
 # ============================================
 # BASE DE DATOS
 # ============================================
 python -m pip install sqlalchemy "psycopg[binary]"     # ORM SQLAlchemy + PostgreSQL
-
-
-
-# ============================================
-# BASE DE DATOS
-# ============================================
 pip install "APScheduler>=3.10,<4"
 
+```
 
+
+## MCP
+
+```sh
 # ============================================
 # MCP
 # ============================================
 python -m pip install "mcp>=1.0,<2.0" langchain-mcp-adapters
 
+```
 
 
+## PDF
+
+```sh
 # ============================================
 # By PDF
 # ============================================
@@ -150,7 +166,18 @@ python -m pip install pymupdf pillow
 
 ```
 
+
+# Minecraft RCON
+
+```sh
+
+python -m pip install mcrcon
+
+```
+
 '''
+
+        content = content.replace("__PROJECT_NAME__", project_name)
 
         # Crear el archivo
         HelperFile.write(
