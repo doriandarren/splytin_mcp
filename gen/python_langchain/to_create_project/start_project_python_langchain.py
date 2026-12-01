@@ -22,8 +22,8 @@ load_dotenv()
 class StartProjectPythonLangchain:
     def invoke(self):
         # Defaults
-        default_main_singular_app = 'document'
-        default_main_plural_app = 'documents'
+        default_main_singular_app = 'main'
+        default_main_plural_app = 'main'
         
         
         default_path = os.getenv("DEFAULT_PATH_PROJECT_PYTHON_LANGCHAIN")
@@ -39,13 +39,15 @@ class StartProjectPythonLangchain:
             default_path
         )
         
+        
+        
         main_singular_app = HelperPrint.input_with_validation(
-            f"Nombre Múdulo",
+            f"Módulo Singular",
             default_main_singular_app
         )
         
         main_plural_app = HelperPrint.input_with_validation(
-            f"Nombre Múdulo",
+            f"Múdulo Plural",
             default_main_plural_app
         )
 
