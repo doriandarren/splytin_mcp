@@ -4,7 +4,7 @@ from helpers.helper_file import HelperFile
 
 class PythonLangchainReadme:
 
-    def invoke(self, full_path, project_name):
+    def invoke(self, full_path, project_name, plural_name_snake):
         """
         Genera el archivo.
         """
@@ -16,43 +16,31 @@ class PythonLangchainReadme:
 ## Ejecutar proyecto
 
 ```sh
-python -m cli
-```
-
-# Mostrar tree
-
-```sh
-tree -a -I '.git|.venv|venv|node_modules|__pycache__|dist|build|.DS_Store'
+python -m __PLURAL_NAME_SNAKE__cli
 ```
 
 ## Crear entorno virtual
 
-### Conda (opcional)
-
 ```sh
-conda create -n project python=3.13
-conda activate project
-conda deactivate
-conda env list
-conda env remove -n project                     # Eliminar el entorno (desactivarlo antes)
-```
-
-### Venv — macOS / Linux
-
-```sh
+# ============================================
+# Venv — macOS / Linux
+# ============================================
 python3 -m venv .venv                           # Crea el entorno
 source .venv/bin/activate                       # Activar entorno
 deactivate                                      # Desactivar entorno
 ```
 
-### Venv — Windows (PowerShell)
 
 ```powershell
+# ============================================
+# Venv — Windows (PowerShell)
+# ============================================
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1                    # Activar entorno
 deactivate                                      # Desactivar entorno
 .venv\Scripts\activate.bat                      # Venv — Windows (CMD)
 ```
+
 
 ## Actualizar pip
 
@@ -94,12 +82,13 @@ python cli.py                                   # Ejecutar archivo Python
 python3 cli.py                                  # Ejecutar con Python 3 (macOS/Linux)
 ```
 
-## VS Code — Seleccionar intérprete
 
-`Cmd + Shift + P` (macOS) o `Ctrl + Shift + P` (Windows) → **Python: Select Interpreter**.
+# Mostrar tree
 
-- macOS / Linux: `.venv/bin/python`
-- Windows: `.venv\Scripts\python.exe`
+```sh
+tree -a -I '.git|.venv|venv|node_modules|__pycache__|dist|build|.DS_Store'
+```
+
 
 ## LangChain / Ollama
 
@@ -107,41 +96,42 @@ python3 cli.py                                  # Ejecutar con Python 3 (macOS/L
 # ============================================
 # LANGCHAIN + OLLAMA + INTERNET
 # ============================================
-python -m pip install -U langchain                     # Framework para agentes y herramientas de IA
-python -m pip install -U langchain-ollama              # Integración de LangChain con Ollama
-python -m pip install -U ddgs                          # Búsquedas en Internet sin API Key
+python -m pip install -U langchain                  # Framework para agentes y herramientas de IA
+python -m pip install -U langchain-ollama           # Integración de LangChain con Ollama
+python -m pip install -U ddgs                       # Búsquedas en Internet sin API Key
+```
 
+
+## Utilidades
+
+```sh
 # ============================================
 # UTILIDADES
 # ============================================
-python -m pip install rich                             # Colores, tablas y paneles en terminal
-python -m pip install prompt-toolkit                   # Ejecucion multilineas en el terminal
-python -m pip install python-dotenv                    # Gestionar variables de entorno (.env)
-
+python -m pip install rich                         # Colores, tablas y paneles en terminal
+python -m pip install prompt-toolkit               # Consola interactiva y entrada multilínea
+python -m pip install python-dotenv                # Gestionar variables de entorno (.env)
 ```
 
 
-## Cron
+## Cron / Automatización
 
 ```sh
-
 # ============================================
 # AUTOMATIZACIÓN - CRON
 # ============================================
-python -m pip install schedule                         # Programar tareas automáticas
-
+python -m pip install schedule                     # Programar tareas automáticas
+python -m pip install "APScheduler>=3.10,<4"       # Planificador avanzado de tareas
 ```
 
 
-## Base datos
+## Base de datos
 
 ```sh
 # ============================================
 # BASE DE DATOS
 # ============================================
-python -m pip install sqlalchemy "psycopg[binary]"     # ORM SQLAlchemy + PostgreSQL
-pip install "APScheduler>=3.10,<4"
-
+python -m pip install sqlalchemy "psycopg[binary]" # ORM SQLAlchemy + PostgreSQL
 ```
 
 
@@ -149,35 +139,27 @@ pip install "APScheduler>=3.10,<4"
 
 ```sh
 # ============================================
-# MCP
+# MODEL CONTEXT PROTOCOL
 # ============================================
-python -m pip install "mcp>=1.0,<2.0" langchain-mcp-adapters
-
+python -m pip install "mcp>=1.0,<2.0"               # SDK de MCP para Python
+python -m pip install langchain-mcp-adapters       # Integración de MCP con LangChain
 ```
 
 
-## PDF
+## PDF / Imágenes
 
 ```sh
 # ============================================
-# By PDF
+# PDF / IMÁGENES
 # ============================================
-python -m pip install pymupdf pillow
-
-```
-
-
-# Minecraft RCON
-
-```sh
-
-python -m pip install mcrcon
-
+python -m pip install pymupdf                     # Lectura y procesamiento de PDF
+python -m pip install pillow                      # Procesamiento de imágenes
 ```
 
 '''
 
         content = content.replace("__PROJECT_NAME__", project_name)
+        content = content.replace("__PLURAL_NAME_SNAKE__", plural_name_snake)
 
         # Crear el archivo
         HelperFile.write(

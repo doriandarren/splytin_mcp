@@ -75,7 +75,7 @@ class StartProjectPythonLangchain:
         
         # Readme.md
         obj = PythonLangchainReadme()
-        obj.invoke(full_path, project_name)
+        obj.invoke(full_path, project_name, plural_name_snake)
         
         
         # Env
