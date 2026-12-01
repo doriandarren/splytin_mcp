@@ -160,7 +160,7 @@ class StartProjectPythonLangchain:
         )
         
         
-        # GitIgnor
+        # GitIgnore
         obj = PythonLangchainGitignore()
         obj.invoke(full_path)
         
