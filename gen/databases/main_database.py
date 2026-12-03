@@ -18,8 +18,8 @@ def main_database():
     print_header("DATABASE")
 
     database_default = "api_integrations"
-    username = 'infinito'
-    password = '123456'
+    username = os.getenv("DATABASE_USER", "")
+    password = os.getenv("DATABASE_LOCAL_PASSWORD", "")
     port = 3306
 
     generator_type = input_with_validation("[1]Listar | [2]Generar: ")
