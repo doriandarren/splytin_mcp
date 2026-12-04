@@ -6,7 +6,7 @@ if BASE_DIR not in sys.path:
     sys.path.append(BASE_DIR)
 
 from helpers.helper_print import HelperPrint
-from helpers.helper_menu import HelperMenu, menu_list
+from helpers.helper_menu import HelperMenu
 from gen.react.to_create_module_crud.start_module_react import start_module_react
 from gen.react.to_create_module_single.start_module_single_react import start_module_single_react
 from gen.react.to_create_project.start_project_react import start_project_react

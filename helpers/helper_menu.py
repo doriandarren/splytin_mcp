@@ -88,8 +88,7 @@ class HelperMenu:
             for label, value in choices_dict
         ]
         return questionary.checkbox(msg, choices=choices).ask()
-
-
+    
 
 
 
