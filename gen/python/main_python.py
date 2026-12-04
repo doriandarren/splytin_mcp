@@ -7,16 +7,15 @@ BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 if BASE_DIR not in sys.path:
     sys.path.append(BASE_DIR)
 
-from helpers.helper_print import print_header
-from helpers.helper_menu import menu_list, clear_screen
+from helpers.helper_print import HelperPrint
+from helpers.helper_menu import menu_list
 
 
 def main_python():
     """Menú principal para generar código (proyectos / módulos)."""
 
     while True:
-        clear_screen()
-        print_header("main_python")
+        HelperPrint.print_header("main_python")
 
         str_input = menu_list(
             "¿Qué quieres crear?: ",

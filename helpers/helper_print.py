@@ -3,19 +3,26 @@ import re
 import subprocess
 import pprint
 import sys
+from rich.console import Console
+from rich.panel import Panel
+from rich.align import Align
+from rich.text import Text
+from rich import box
+
 from warnings import deprecated
 
 
 
-
-
-
 class HelperPrint:
+    
+    console = Console()
 
     GREEN = "\033[0;32m"
     CYAN = "\033[0;36m"
     RED = "\033[0;31m"
     NC = "\033[0m"
+    
+    
 
     @staticmethod
     def run_command(command, cwd=None):
@@ -195,34 +202,39 @@ class HelperPrint:
         )
 
     @staticmethod
-    def print_header(title, width=50):
+    def print_header(
+        title: str,
+        width: int = 70,
+        icon: str = "🚀",
+        color: str = "cyan",
+    ) -> None:
+        """Muestra una cabecera centrada y personalizable."""
 
-        clean_title = f"🚀 {title}"
+        HelperPrint.clear_screen()
 
-        if len(clean_title) > width - 4:
-            width = len(clean_title) + 4
-
-        border = '+' + '-' * (width - 2) + '+'
-
-        empty_line = f"|{' ' * (width - 2)}|"
-
-        padding = (width - 2 - len(clean_title)) // 2
-
-        line = (
-            f"|{' ' * padding}"
-            f"{clean_title}"
-            f"{' ' * (width - 2 - len(clean_title) - padding)}|"
+        content = Text(
+            f"{icon} {title}",
+            style=f"bold {color}",
         )
 
-        final_box = f"""
-{border}
-{empty_line}
-{line}
-{empty_line}
-{border}
-"""
+        HelperPrint.console.print(
+            Panel(
+                Align.center(content),
+                width=max(width, content.cell_len + 10),
+                padding=(1, 2),
+                border_style=color,
+                box=box.ROUNDED,
+            )
+        )
 
-        HelperPrint.print_cyan(final_box)
+    
+    @staticmethod
+    def clear_screen() -> None:
+        """Limpia la pantalla de la terminal."""
+        
+        HelperPrint.console.clear()
+        
+
 
     @staticmethod
     def print_header_list():

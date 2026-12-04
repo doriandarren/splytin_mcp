@@ -1,6 +1,6 @@
 from gen.python_langchain.to_create_project.start_project_python_langchain import StartProjectPythonLangchain
 from helpers.helper_print import HelperPrint
-from helpers.helper_menu import menu_list, clear_screen
+from helpers.helper_menu import menu_list
 
 
 class MainPythonLangchain:
@@ -9,7 +9,6 @@ class MainPythonLangchain:
         """Menú principal para generar código (proyectos / módulos)."""
 
         while True:
-            clear_screen()
             HelperPrint.print_header("PYTHON LANGCHAIN")
 
             str_input = menu_list(

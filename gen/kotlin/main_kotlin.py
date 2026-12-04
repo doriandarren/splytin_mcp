@@ -7,16 +7,15 @@ if BASE_DIR not in sys.path:
 
 from gen.kotlin.to_create_module_crud.start_module_kotlin import start_module_kotlin
 from gen.kotlin.to_create_project.start_project_kotlin import start_project_kotlin
-from helpers.helper_print import print_header
-from helpers.helper_menu import menu_list, clear_screen
+from helpers.helper_print import HelperPrint
+from helpers.helper_menu import menu_list
 
 
 def main_kotlin():
     """Menú principal para generar código (proyectos / módulos)."""
 
     while True:
-        clear_screen()
-        print_header("Menú KOTLIN")
+        HelperPrint.print_header("Menú KOTLIN")
 
         str_input = menu_list(
             "¿Qué quieres crear?: ",

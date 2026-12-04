@@ -1,6 +1,6 @@
 import os
-from helpers.helper_menu import clear_screen, menu_list
-from helpers.helper_print import print_header
+from helpers.helper_menu import menu_list
+from helpers.helper_print import HelperPrint
 from gen.import_diagrams.to_generate.generate_tables_columns import generate_tables_columns
 from gen.import_diagrams.to_list.list_diagrams import list_diagrams
 from gen.import_diagrams.helpers.helper_assets_loader import list_xml_assets
@@ -22,8 +22,7 @@ ASSETS_DIR = os.path.join(HERE, "assets")
 
 
 def main_import_diagrams():
-    clear_screen()
-    print_header("IMPORT DIAGRAMS")
+    HelperPrint.print_header("IMPORT DIAGRAMS")
 
     opt = menu_list("¿Qué quieres hacer?", [
         {"name": "Listar", "value": "list"},

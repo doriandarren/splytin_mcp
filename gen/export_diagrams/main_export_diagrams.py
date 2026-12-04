@@ -1,7 +1,6 @@
 import os
 import xml.etree.ElementTree as ET
-from helpers.helper_menu import clear_screen
-from helpers.helper_print import print_header
+from helpers.helper_print import HelperPrint
 
 
 
@@ -215,8 +214,7 @@ def create_export_diagrams_by_list(
 
 def main_export_diagrams():
     
-    clear_screen()
-    print_header("EXPORT DIAGRAMS")
+    HelperPrint.print_header("EXPORT DIAGRAMS")
 
     while True:
         table = input("🔤 Nombre de la tabla: ").strip()

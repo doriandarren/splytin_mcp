@@ -5,8 +5,8 @@ BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 if BASE_DIR not in sys.path:
     sys.path.append(BASE_DIR)
 
-from helpers.helper_print import print_header
-from helpers.helper_menu import menu_list, clear_screen
+from helpers.helper_print import HelperPrint
+from helpers.helper_menu import menu_list
 from gen.react.to_create_module_crud.start_module_react import start_module_react
 from gen.react.to_create_module_single.start_module_single_react import start_module_single_react
 from gen.react.to_create_project.start_project_react import start_project_react
@@ -16,8 +16,7 @@ def main_react():
     """Menú principal para generar código (proyectos / módulos)."""
 
     while True:
-        clear_screen()
-        print_header("REACT")
+        HelperPrint.print_header("REACT")
 
         str_input = menu_list(
             "¿Qué quieres crear?: ",

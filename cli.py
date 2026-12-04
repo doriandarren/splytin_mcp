@@ -9,21 +9,21 @@ if BASE_DIR not in sys.path:
     sys.path.insert(0, BASE_DIR)
 
 from helpers.helper_menu import clear_screen, menu_list
-from helpers.helper_print import print_header
+from helpers.helper_print import HelperPrint
 from gen.export_diagrams.main_export_diagrams import main_export_diagrams
 from gen.import_diagrams.main_import_diagrams import main_import_diagrams
 from gen.react.main_react import main_react
 
 from gen.php_laravel.main_laravel import main_laravel
 from gen.python_django.main_python_django import main_python_django
-from gen.databases.main_database import main_database
+from gen.databases.main_database import MainDatabase
 from gen.kotlin.main_kotlin import main_kotlin
 from gen.blender.main_blender import main_blender
 
 
 def start():
-    clear_screen()
-    print_header("Bienvenido al Sistema")
+    
+    HelperPrint.print_header("Bienvenido al Sistema")
 
     while True:
         opt = menu_list("Lenguajes", [
@@ -42,7 +42,8 @@ def start():
 
         match opt:
             case "database":
-                main_database()
+                obj = MainDatabase()
+                obj.invoke()
             case "export_diagrams":
                 main_export_diagrams()
             case "import_diagrams":

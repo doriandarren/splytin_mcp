@@ -6,16 +6,15 @@ if BASE_DIR not in sys.path:
     sys.path.append(BASE_DIR)
 
 from gen.blender.to_create_project.start_assets_blender import start_assets_blender
-from helpers.helper_print import print_header
-from helpers.helper_menu import menu_list, clear_screen
+from helpers.helper_print import HelperPrint
+from helpers.helper_menu import menu_list
 
 
 def main_blender(base_dir):
     """Menú principal para generar código (proyectos / módulos)."""
 
     while True:
-        clear_screen()
-        print_header("Blender")
+        HelperPrint.print_header("Blender")
 
         str_input = menu_list(
             "¿Qué quieres crear?: ",
