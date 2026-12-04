@@ -18,8 +18,6 @@ class MainDatabase:
     def invoke(self):
         """Menú principal para generar código (proyectos / módulos)."""
         
-        
-        database_default = "api_splytin"
         username = os.getenv("DATABASE_USER", "")
         password = os.getenv("DATABASE_LOCAL_PASSWORD", "")
         port = 3306
