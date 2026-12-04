@@ -5,8 +5,7 @@ import xml.etree.ElementTree as ET
 
 from dotenv import load_dotenv
 from helpers.helper_columns import HelperColumns
-from helpers.helper_print import capitalize_camel_case, dd, input_with_validation, print_header_list
-from helpers.helper_string import convert_word
+from helpers.helper_print import HelperPrint, dd
 from gen.import_diagrams.helpers.helper_table_naming import table_to_classes
 
 from gen.php_laravel.to_module_crud.standard_module_crud_php import standard_module_crud_php
@@ -80,31 +79,31 @@ def generate_tables_columns(
     
     
     
-    php_full_path = input_with_validation(
+    php_full_path = HelperPrint.input_with_validation(
         "Proyecto",
         os.getenv("DEFAULT_PATH_CRUD_PHP")
     )
     
-    php_namespace = input_with_validation(
+    php_namespace = HelperPrint.input_with_validation(
         "Namespace (ERP / API / INVOICES)", 
         "API"
     )
     
-    php_version_api = input_with_validation(
+    php_version_api = HelperPrint.input_with_validation(
         "Versión API", 
         "V1"
     )
     
     php_folder_group = None
     
-    # react_full_path = input_with_validation(
+    # react_full_path = HelperPrint.input_with_validation(
     #     "Proyecto [React - /Users/dorian/ReactProjects/app-1/ ]",
     #     "/Users/dorian/ReactProjects/app-1/"
     # )
     
     
     
-    print_header_list()
+    HelperPrint.print_header_list()
 
     # 3) Output con tu formato
     for table in tables.values():

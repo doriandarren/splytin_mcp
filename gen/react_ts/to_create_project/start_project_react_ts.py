@@ -3,7 +3,7 @@ from dotenv import load_dotenv
 from gen.react_ts.to_create_project.components.react_ts_component_chart import ReactTsComponentChart
 from gen.react_ts.to_create_project.react_ts_i18n import ReactTsI18n
 from helpers.helper_menu import HelperMenu
-from helpers.helper_print import input_with_validation
+from helpers.helper_print import HelperPrint
 from gen.react_ts.to_create_project.components.react_ts_component_private import ReactTsComponentPrivate
 from gen.react_ts.to_create_project.components.react_ts_component_public import ReactTsComponentPublic
 from gen.react_ts.to_create_project.components.react_ts_pagination_components import ReactTsPaginationComponents
@@ -37,11 +37,11 @@ class StartProjectReactTs:
         default_name = os.getenv("DEFAULT_PROJECT_NAME_REACT_TS")
 
         # Inputs
-        project_name = input_with_validation(
+        project_name = HelperPrint.input_with_validation(
             f"Nombre del proyecto",
             default_name
         )
-        project_path = input_with_validation(
+        project_path = HelperPrint.input_with_validation(
             f"Ruta del proyecto",
             default_path
         )

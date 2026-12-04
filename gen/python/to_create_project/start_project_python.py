@@ -1,5 +1,5 @@
 from helpers.helper_menu import HelperMenu
-from helpers.helper_print import input_with_validation
+from helpers.helper_print import HelperPrint
 
 
 def start_project_python():
@@ -9,11 +9,11 @@ def start_project_python():
     default_name = "app-1"
 
     # Inputs
-    project_name = input_with_validation(
+    project_name = HelperPrint.input_with_validation(
         f"Nombre del proyecto (defecto: {default_name}): ",
         default_name
     )
-    project_path = input_with_validation(
+    project_path = HelperPrint.input_with_validation(
         f"Ruta del proyecto (defecto: {default_path}): ",
         default_path
     )

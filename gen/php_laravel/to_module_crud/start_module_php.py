@@ -1,8 +1,8 @@
 import os
 from dotenv import load_dotenv
 from helpers.helper_columns import HelperColumns
-from helpers.helper_menu import HelperMenu, menu_checkbox
-from helpers.helper_print import dd, input_with_validation
+from helpers.helper_menu import HelperMenu
+from helpers.helper_print import HelperPrint, dd
 from gen.php_laravel.to_module_crud.standard_module_crud_php import standard_module_crud_php
 
 
@@ -34,17 +34,17 @@ def start_module_php():
     default_namespace = "API"
     default_api = 'V1'
     
-    input_menu_checkbox = menu_checkbox("Componentes: ", opt)
+    input_menu_checkbox = HelperMenu.menu_checkbox("Componentes: ", opt)
 
 
-    full_path = input_with_validation("Proyecto", default_path)
-    namespace = input_with_validation("Namespace (ERP / API / INVOICES)", default_namespace)
-    version_api = input_with_validation("Version API", default_api)
+    full_path = HelperPrint.input_with_validation("Proyecto", default_path)
+    namespace = HelperPrint.input_with_validation("Namespace (ERP / API / INVOICES)", default_namespace)
+    version_api = HelperPrint.input_with_validation("Version API", default_api)
     folder_group = input("Grupo del módulo (opcional: SHARED / Invoices): ").strip() or None
     
-    singular_name = input_with_validation("Nombre singular", "AgendaUnloading")
-    plural_name = input_with_validation("Nombre plural", "AgendaUnloadings")
-    input_columns = input_with_validation(
+    singular_name = HelperPrint.input_with_validation("Nombre singular", "AgendaUnloading")
+    plural_name = HelperPrint.input_with_validation("Nombre plural", "AgendaUnloadings")
+    input_columns = HelperPrint.input_with_validation(
         "Columnas (separdo por espacio)", 
         "user_id:fk ability_group_id:fk name:string(30)|unique amount:decimal(10,2) amount_with_tax:float description:varchar(10) note has_active:boolean"
     )

@@ -1,5 +1,5 @@
-from helpers.helper_menu import menu_checkbox, pause
-from helpers.helper_print import input_with_validation
+from helpers.helper_menu import HelperMenu
+from helpers.helper_print import HelperPrint
 
 
 def start_module_delete_php():
@@ -19,16 +19,14 @@ def start_module_delete_php():
         ("Archivo Postman", "postman"),
     ]
 
-    input_menu_checkbox = menu_checkbox("Componentes: ", opt)
+    input_menu_checkbox = HelperMenu.menu_checkbox("Componentes: ", opt)
 
-    project_path = input_with_validation("Carpeta Proyecto", "/Users/dorian/ReactProjects/app-1")
-    namespace = input_with_validation("Namespace (ERP / API / INVOICES)", "API")
-    singular_name = input_with_validation("Nombre singular", "AgendaUnloading")
+    project_path = HelperPrint.input_with_validation("Carpeta Proyecto", "/Users/dorian/ReactProjects/app-1")
+    namespace = HelperPrint.input_with_validation("Namespace (ERP / API / INVOICES)", "API")
+    singular_name = HelperPrint.input_with_validation("Nombre singular", "AgendaUnloading")
 
     
 
     # TODO Hacer el proceso inverso para eliminar el CRUD 
     # generate_module_standard_XXX(project_path, singular_name, plural_name, columns, input_menu_checkbox)
-    
-    
     

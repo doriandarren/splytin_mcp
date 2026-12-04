@@ -2,7 +2,7 @@ import os
 from dotenv import load_dotenv
 from helpers.helper_columns import HelperColumns
 from helpers.helper_menu import HelperMenu
-from helpers.helper_print import input_with_validation, dd
+from helpers.helper_print import HelperPrint, dd
 from gen.python_django.to_create_module_crud.standard_module_crud_python_django import StandardModuleCrudPythonDjango
 
 
@@ -31,11 +31,11 @@ def start_module_crud_python_django():
 
     input_menu_checkbox = HelperMenu.menu_checkbox("Componentes: ", opt)
 
-    full_path = input_with_validation("Carpeta Proyecto", default_full_path)
-    app_main = input_with_validation("Nombre App principal", default_app_main)
-    singular_name = input_with_validation("Nombre singular", singular_name_default)
-    plural_name = input_with_validation("Nombre plural", plural_name_default)
-    input_columns = input_with_validation("Columnas", columns_default)
+    full_path = HelperPrint.input_with_validation("Carpeta Proyecto", default_full_path)
+    app_main = HelperPrint.input_with_validation("Nombre App principal", default_app_main)
+    singular_name = HelperPrint.input_with_validation("Nombre singular", singular_name_default)
+    plural_name = HelperPrint.input_with_validation("Nombre plural", plural_name_default)
+    input_columns = HelperPrint.input_with_validation("Columnas", columns_default)
     
     columns = HelperColumns.parse_columns_input(input_columns)
 
@@ -52,3 +52,4 @@ def start_module_crud_python_django():
     )
 
     HelperMenu.pause()
+

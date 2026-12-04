@@ -1,7 +1,7 @@
 import os
 from dotenv import load_dotenv
 from helpers.helper_menu import HelperMenu
-from helpers.helper_print import input_with_validation
+from helpers.helper_print import HelperPrint
 from gen.services.generator_services import create_php_project_service
 
 
@@ -15,11 +15,11 @@ def start_project_php():
     default_path = os.getenv("DEFAULT_PATH_PROJECT_PHP")    # EX. /Users/dorian/PHPProjects
 
     # Inputs
-    project_name = input_with_validation(
+    project_name = HelperPrint.input_with_validation(
         f"Nombre del proyecto",
         default_name
     )
-    project_path = input_with_validation(
+    project_path = HelperPrint.input_with_validation(
         f"Ruta del proyecto",
         default_path
     )

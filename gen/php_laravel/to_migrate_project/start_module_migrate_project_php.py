@@ -1,6 +1,6 @@
 from gen.php_laravel.to_migrate_project.standard_module_migrate_proyect_php import standard_module_migrate_proyect_php
 from helpers.helper_menu import HelperMenu
-from helpers.helper_print import input_with_validation
+from helpers.helper_print import HelperPrint
 
 
 def start_module_migrate_project_php():
@@ -19,8 +19,8 @@ def start_module_migrate_project_php():
     default_path_origin = "/Users/dorian/PHPProjects/docker-laravel-84/projects/api.splytin.com"
     default_path_destination = "/Users/dorian/PHPProjects/api.splytin.com"
 
-    full_path_origin = input_with_validation("Carpeta Proyecto ORIGEN: ", default_path_origin)
-    full_path_destination = input_with_validation("Carpeta Proyecto DESTINO: ", default_path_destination)
+    full_path_origin = HelperPrint.input_with_validation("Carpeta Proyecto ORIGEN: ", default_path_origin)
+    full_path_destination = HelperPrint.input_with_validation("Carpeta Proyecto DESTINO: ", default_path_destination)
 
     # TODO refactor
     standard_module_migrate_proyect_php(full_path_origin, full_path_destination)
