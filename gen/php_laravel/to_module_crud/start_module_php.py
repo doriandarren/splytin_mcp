@@ -1,7 +1,7 @@
 import os
 from dotenv import load_dotenv
 from helpers.helper_columns import HelperColumns
-from helpers.helper_menu import menu_checkbox, pause
+from helpers.helper_menu import HelperMenu, menu_checkbox
 from helpers.helper_print import dd, input_with_validation
 from gen.php_laravel.to_module_crud.standard_module_crud_php import standard_module_crud_php
 
@@ -64,4 +64,4 @@ def start_module_php():
         input_menu_checkbox=input_menu_checkbox
     )
     
-    pause()
+    HelperMenu.pause()

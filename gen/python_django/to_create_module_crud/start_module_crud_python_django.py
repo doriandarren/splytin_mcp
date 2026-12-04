@@ -1,7 +1,7 @@
 import os
 from dotenv import load_dotenv
 from helpers.helper_columns import HelperColumns
-from helpers.helper_menu import menu_checkbox, pause
+from helpers.helper_menu import HelperMenu
 from helpers.helper_print import input_with_validation, dd
 from gen.python_django.to_create_module_crud.standard_module_crud_python_django import StandardModuleCrudPythonDjango
 
@@ -29,7 +29,7 @@ def start_module_crud_python_django():
     columns_default = "user_id:fk ability_group_id:fk name:string(30)|unique amount:decimal(10,2) amount_with_tax:float description:varchar(10) note has_active:boolean"
     
 
-    input_menu_checkbox = menu_checkbox("Componentes: ", opt)
+    input_menu_checkbox = HelperMenu.menu_checkbox("Componentes: ", opt)
 
     full_path = input_with_validation("Carpeta Proyecto", default_full_path)
     app_main = input_with_validation("Nombre App principal", default_app_main)
@@ -51,4 +51,4 @@ def start_module_crud_python_django():
         input_menu_checkbox,
     )
 
-    pause()
+    HelperMenu.pause()

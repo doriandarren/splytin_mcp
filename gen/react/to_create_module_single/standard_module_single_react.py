@@ -1,5 +1,5 @@
 import os
-from helpers.helper_menu import pause
+from helpers.helper_menu import HelperMenu, pause
 from helpers.helper_print import camel_to_kebab, camel_to_snake
 from helpers.helper_string import normalize_project_name
 from gen.react.to_create_module_single.generate_barrel_file import generate_barrel_file
@@ -69,4 +69,4 @@ def standard_module_single_react(full_path, singular_name, plural_name, columns,
             columns,
         )
     
-    pause()
+    HelperMenu.pause()

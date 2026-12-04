@@ -1,5 +1,5 @@
 from helpers.helper_columns import HelperColumns
-from helpers.helper_menu import menu_checkbox, pause
+from helpers.helper_menu import HelperMenu, menu_checkbox
 from helpers.helper_print import input_with_validation
 
 
@@ -28,4 +28,4 @@ def start_module_kotlin():
     # TODO refactor
     # standard_module_crud_XXXXXX(full_path, singular_name, plural_name, columns, input_menu_checkbox)
 
-    pause()
+    HelperMenu.pause()

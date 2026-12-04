@@ -4,8 +4,8 @@ import os
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
 from dotenv import load_dotenv
-from helpers.helper_menu import clear_screen, pause
-from helpers.helper_print import HelperPrint
+from helpers.helper_menu import HelperMenu, pause
+from helpers.helper_print import HelperPrint, dd
 from gen.databases.to_list.list_tables import ListTables
 from gen.databases.to_generate.generate_tables_columns import list_tables_and_columns_and_generate
 
@@ -25,7 +25,13 @@ class MainDatabase:
         
         port = 3306
 
-        generator_type = HelperPrint.input_with_validation("[1]Listar | [2]Generar: ")
+
+        opt = HelperMenu.menu_list("Lenguajes", [
+            {"name": "Listar", "value": "list"},
+            {"name": "Generar", "value": "generate"},
+            {"name": "Salir", "value": "salir"},
+        ])
+        
         database_name = HelperPrint.input_with_validation("Nombre Basedatos", default_value=database_default)
         input_tables = input("Nombre Tablas [separado por espacio | Todos defecto]: ")
         HelperPrint.print_header_list()
@@ -37,28 +43,32 @@ class MainDatabase:
         
         
         
+        match opt:
+            case "list":
+                obj = ListTables()
+                obj.invoke(
+                    "127.0.0.1",
+                    username,
+                    password,
+                    database_name,
+                    port,
+                    input_tables
+                )
+            case "generate":
+                list_tables_and_columns_and_generate(
+                    "127.0.0.1",
+                    username,
+                    password,
+                    database_name,
+                    port,
+                    input_tables
+                )
+            case "salir" | None:
+                return
+            case _:
+                # por seguridad si llega algo raro
+                return
+        
+        
 
-
-        if generator_type.lower() == '1':
-            obj = ListTables()
-            obj.invoke(
-                "127.0.0.1",
-                username,
-                password,
-                database_name,
-                port,
-                input_tables
-            )
-
-
-        if generator_type.lower() == '2':
-            list_tables_and_columns_and_generate(
-                "127.0.0.1",
-                username,
-                password,
-                database_name,
-                port,
-                input_tables
-            )
-
-        pause()
+        HelperMenu.pause()

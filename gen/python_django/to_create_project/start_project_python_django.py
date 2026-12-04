@@ -1,7 +1,7 @@
 import os
 from dotenv import load_dotenv
 from helpers.helper_print import HelperPrint
-from helpers.helper_menu import pause
+from helpers.helper_menu import HelperMenu
 from gen.services.generator_services import create_python_django_project_service
 
 
@@ -36,5 +36,5 @@ def start_project_python_django():
 
         
     
-    pause()
+    HelperMenu.pause()
 

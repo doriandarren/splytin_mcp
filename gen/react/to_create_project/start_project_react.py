@@ -1,7 +1,7 @@
 import os
 from dotenv import load_dotenv
-from helpers.helper_menu import pause
-from helpers.helper_print import RED, dd, print_message, GREEN, CYAN, input_with_validation
+from helpers.helper_menu import HelperMenu
+from helpers.helper_print import HelperPrint, dd, GREEN, CYAN, input_with_validation
 from gen.services.generator_services import create_react_project_service
 
 
@@ -27,9 +27,9 @@ def start_project_react():
     result = create_react_project_service(project_name, project_path)
 
     # Mensaje final
-    print_message(f"¡Proyecto React creado exitosamente en {result['full_path']}!", GREEN)
-    print_message(f"Para empezar: cd {result['full_path']} && npm run dev", CYAN)
+    HelperPrint.print_message(f"¡Proyecto React creado exitosamente en {result['full_path']}!", GREEN)
+    HelperPrint.print_message(f"Para empezar: cd {result['full_path']} && npm run dev", CYAN)
     
 
 
-    pause()
+    HelperMenu.pause()

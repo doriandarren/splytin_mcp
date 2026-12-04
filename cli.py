@@ -8,7 +8,7 @@ BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 if BASE_DIR not in sys.path:
     sys.path.insert(0, BASE_DIR)
 
-from helpers.helper_menu import clear_screen, menu_list
+from helpers.helper_menu import HelperMenu, clear_screen, menu_list
 from helpers.helper_print import HelperPrint
 from gen.export_diagrams.main_export_diagrams import main_export_diagrams
 from gen.import_diagrams.main_import_diagrams import main_import_diagrams
@@ -26,7 +26,7 @@ def start():
     HelperPrint.print_header("Bienvenido al Sistema")
 
     while True:
-        opt = menu_list("Lenguajes", [
+        opt = HelperMenu.menu_list("Lenguajes", [
             {"name": "Blender", "value": "blender"},
             {"name": "Database", "value": "database"},
             {"name": "Import Diagrams", "value": "import_diagrams"},

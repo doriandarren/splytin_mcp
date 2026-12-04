@@ -1,4 +1,4 @@
-from helpers.helper_menu import pause
+from helpers.helper_menu import HelperMenu
 from helpers.helper_print import input_with_validation
 
 
@@ -24,4 +24,4 @@ def start_project_python():
     # TODO llamadas a las funciones "generate_"
     # generate_by_command_line(full_path)
 
-    pause()
+    HelperMenu.pause()

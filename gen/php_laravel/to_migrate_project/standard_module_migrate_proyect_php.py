@@ -1,6 +1,6 @@
 import os
 import shutil
-from helpers.helper_menu import pause
+from helpers.helper_menu import HelperMenu
 
 
 def standard_module_migrate_proyect_php(
@@ -29,7 +29,7 @@ def migrate_enums(
     if not os.path.isdir(enums_path_origin):
         print(f"\n❌ No existe la carpeta origen:")
         print(enums_path_origin)
-        pause()
+        HelperMenu.pause()
         return
     
     try:

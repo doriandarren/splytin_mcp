@@ -12,7 +12,7 @@ from gen.python_langchain.to_create_project.python_langchain_readme import Pytho
 from gen.python_langchain.to_create_project.python_langchain_setting import PythonLangchainSetting
 from gen.python_langchain.to_create_project.python_langchain_storage import PythonLangchainStorage
 from gen.python_langchain.to_create_project.tools.python_langchain_tools import PythonLangchainTools
-from helpers.helper_menu import pause
+from helpers.helper_menu import HelperMenu
 from helpers.helper_print import HelperPrint
 
 
@@ -165,5 +165,5 @@ class StartProjectPythonLangchain:
         obj.invoke(full_path)
         
 
-        pause()
+        HelperMenu.pause()
 

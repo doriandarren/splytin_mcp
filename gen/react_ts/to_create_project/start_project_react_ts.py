@@ -2,7 +2,7 @@ import os
 from dotenv import load_dotenv
 from gen.react_ts.to_create_project.components.react_ts_component_chart import ReactTsComponentChart
 from gen.react_ts.to_create_project.react_ts_i18n import ReactTsI18n
-from helpers.helper_menu import pause
+from helpers.helper_menu import HelperMenu
 from helpers.helper_print import input_with_validation
 from gen.react_ts.to_create_project.components.react_ts_component_private import ReactTsComponentPrivate
 from gen.react_ts.to_create_project.components.react_ts_component_public import ReactTsComponentPublic
@@ -173,4 +173,4 @@ class StartProjectReactTs:
         
         
 
-        pause()
+        HelperMenu.pause()
