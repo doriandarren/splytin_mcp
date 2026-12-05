@@ -104,3 +104,7 @@ desktop.ini
 *.sav
 *.dat
 _generated
+
+gen/databases/assets/
+gen/export_diagrams/assets/
+gen/import_diagrams/assets/
