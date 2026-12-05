@@ -8,9 +8,9 @@ BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 if BASE_DIR not in sys.path:
     sys.path.insert(0, BASE_DIR)
 
-from helpers.helper_menu import HelperMenu, clear_screen, menu_list
+from helpers.helper_menu import HelperMenu
 from helpers.helper_print import HelperPrint
-from gen.export_diagrams.main_export_diagrams import main_export_diagrams
+from gen.export_diagrams.main_export_diagrams import MainExportDiagrams
 from gen.import_diagrams.main_import_diagrams import main_import_diagrams
 from gen.react.main_react import main_react
 
@@ -45,7 +45,8 @@ def start():
                 obj = MainDatabase()
                 obj.invoke()
             case "export_diagrams":
-                main_export_diagrams()
+                obj = MainExportDiagrams()
+                obj.invoke()
             case "import_diagrams":
                 main_import_diagrams()
             case "laravel":

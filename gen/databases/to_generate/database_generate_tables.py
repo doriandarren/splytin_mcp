@@ -10,12 +10,10 @@ class DatabaseGenerateTables:
 
     def invoke(
         self,
-        host, 
-        user, 
-        password, 
-        database, 
-        port=3306, 
-        input_tables=None
+        host,
+        user,
+        password,
+        port=3306
     ):
         """
         Generates code for all tables in the database or only for the specified tables.

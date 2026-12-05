@@ -1,5 +1,7 @@
 import pymysql
+from pathlib import Path
 
+from gen.export_diagrams.main_export_diagrams import MainExportDiagrams
 from helpers.helper_menu import HelperMenu
 from helpers.helper_print import HelperPrint
 
@@ -92,11 +94,14 @@ class DatabaseListTables:
                         filtered_columns
                     )
 
-            HelperDatabase.export_diagrams(
-                list_tables,
-                database
-            )
-
+            
+            
+            #============================
+            # Exportar diagrama
+            #============================
+            self.export_diagram(list_tables, database)
+            
+            
             HelperPrint.print_green(
                 "\n✅ Tablas y diagramas generados correctamente.\n"
             )
@@ -114,4 +119,29 @@ class DatabaseListTables:
             )
             
         HelperMenu.pause()
+
+
+
+
+
+
+    def export_diagram(self, list_tables, database):
+        """
+            Call Export Diagram
+
+            Args:
+                list_tables (str): list_tables
+                database (str): database
+        """
+        assets_dir = (
+            Path(__file__).resolve().parents[1]
+            / "assets"
+        )
+
+        obj = MainExportDiagrams()
+        obj.create_export_diagrams_by_list(
+            list_tables,
+            database,
+            str(assets_dir)
+        )
     

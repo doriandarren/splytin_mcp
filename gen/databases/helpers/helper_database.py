@@ -1,16 +1,10 @@
 import pymysql
-
-from pathlib import Path
 from rich.text import Text
-
 from helpers.helper_print import HelperPrint
 from helpers.helper_menu import HelperMenu
 from helpers.helper_string import HelperString
-
 from gen.databases.helpers.helper_connection import HelperConnection
-from gen.export_diagrams.main_export_diagrams import (
-    create_export_diagrams_by_list
-)
+
 
 
 class HelperDatabase:
@@ -178,20 +172,3 @@ class HelperDatabase:
 
         HelperPrint.console.print(content)
         HelperPrint.console.print()
-
-    @staticmethod
-    def export_diagrams(list_tables, database, assets_dir=None):
-        """Exporta los diagramas de las tablas."""
-
-        if assets_dir is None:
-
-            assets_dir = (
-                Path(__file__).resolve().parents[1]
-                / "assets"
-            )
-
-        create_export_diagrams_by_list(
-            list_tables,
-            database,
-            str(assets_dir)
-        )

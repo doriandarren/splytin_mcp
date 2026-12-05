@@ -37,14 +37,6 @@ class MainDatabase:
             )
 
             opt = str_input.strip().lower()
-            
-            # database_name = HelperPrint.input_with_validation("Nombre Basedatos", default_value=database_default)
-            # input_tables = input("Nombre Tablas [separado por espacio | Todos defecto]: ")
-            # HelperPrint.print_header_list()
-            
-            # Convertir input_tables en lista, aunque sea un solo elemento
-            # input_tables = input_tables.split() if input_tables else []
-
 
             print(f"Crear un: {str_input} ")
 
