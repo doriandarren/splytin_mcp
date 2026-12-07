@@ -127,10 +127,10 @@ class MainExportDiagrams:
         table_width = 240
         column_height = 26
 
-        margin_x = 80
-        margin_y = 60
+        margin_x = 200
+        margin_y = 150
 
-        max_height_in_column = 1400
+        max_height_in_column = 6000
 
         # Registro de identificadores de columnas
 
@@ -418,7 +418,6 @@ class MainExportDiagrams:
     # ==========================================================
     # CREATE FOREIGN KEY EDGE
     # ==========================================================
-
     def create_foreign_key_edge(
         self,
         root,
@@ -427,20 +426,25 @@ class MainExportDiagrams:
         source_id,
         target_id
     ):
-        """Crea un conector entre dos columnas."""
+        """Crea un conector ortogonal entre dos columnas."""
 
         edge = ET.SubElement(root, "mxCell", {
             "id": edge_id,
             "value": "",
             "style": (
-                "edgeStyle=entityRelationEdgeStyle;"
+                "edgeStyle=orthogonalEdgeStyle;"
+                "libavoidRouting=1;"
+                "orthogonalLoop=1;"
+                "jettySize=auto;"
                 "html=1;"
-                "rounded=0;"
+                "rounded=1;"
                 "startArrow=ERmany;"
                 "startFill=0;"
                 "endArrow=ERone;"
                 "endFill=0;"
                 "strokeWidth=1;"
+                "jumpStyle=arc;"
+                "jumpSize=8;"
             ),
             "edge": "1",
             "parent": parent_id,
@@ -453,6 +457,7 @@ class MainExportDiagrams:
             "as": "geometry"
         })
 
+  
     # ==========================================================
     # NORMALIZE FOREIGN KEYS
     # ==========================================================
