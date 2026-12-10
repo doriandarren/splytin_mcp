@@ -312,6 +312,11 @@ src/storage/memory.db
 src/storage/memory.db-journal
 src/storage/memory.db-wal
 src/storage/memory.db-shm
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+main/storage/cli_history
 
 
 # ------------------------------------

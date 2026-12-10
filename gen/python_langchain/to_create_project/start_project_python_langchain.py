@@ -1,6 +1,10 @@
 import os
 from dotenv import load_dotenv
 from gen.python_langchain.to_create_project.helpers.python_langchain_helper_init import PythonLangchainHelperInit
+from gen.python_langchain.to_create_project.main.python_langchain_cli import PythonLangchainCli
+from gen.python_langchain.to_create_project.main.python_langchain_main_init import PythonLangchainMainInit
+from gen.python_langchain.to_create_project.main.python_langchain_start import PythonLangchainStart
+from gen.python_langchain.to_create_project.main.python_langchain_todo_md import PythonLangchainTodoMd
 from gen.python_langchain.to_create_project.python_langchain_agent_md import PythonLangchainAgentMd
 from gen.python_langchain.to_create_project.python_langchain_by_command_line import PythonLangchainByCommandLine
 from gen.python_langchain.to_create_project.python_langchain_env import PythonLangchainEnv
@@ -8,7 +12,6 @@ from gen.python_langchain.to_create_project.python_langchain_gitignore import Py
 from gen.python_langchain.to_create_project.helpers.python_langchain_helper_print import PythonLangchainHelperPrint
 from gen.python_langchain.to_create_project.helpers.python_langchain_helper_agent_tools import PythonLangchainHelperAgentTools
 from gen.python_langchain.to_create_project.python_langchain_install_package import PythonLangchainInstallPackage
-from gen.python_langchain.to_create_project.python_langchain_main import PythonLangchainMain
 from gen.python_langchain.to_create_project.python_langchain_ollama import PythonLangchainOllama
 from gen.python_langchain.to_create_project.python_langchain_prompts import PythonLangchainPrompts
 from gen.python_langchain.to_create_project.python_langchain_readme import PythonLangchainReadme
@@ -110,7 +113,12 @@ class StartProjectPythonLangchain:
         #=====================================
         # Main - cli - start
         #=====================================
-        obj = PythonLangchainMain()
+        # Init
+        obj = PythonLangchainMainInit()
+        obj.invoke(full_path, plural_name_snake)
+        
+        # Cli
+        obj = PythonLangchainCli()
         obj.invoke(
             full_path,
             singular_name,
@@ -120,6 +128,33 @@ class StartProjectPythonLangchain:
             singular_name_snake,
             plural_name_snake
         )
+        
+        # Start
+        obj = PythonLangchainStart()
+        obj.invoke(
+            full_path,
+            singular_name,
+            plural_name,
+            singular_first_camel,
+            plural_first_camel,
+            singular_name_snake,
+            plural_name_snake
+        )
+        
+        # TOODO Md
+        obj = PythonLangchainTodoMd()
+        obj.invoke(
+            full_path,
+            singular_name,
+            plural_name,
+            singular_first_camel,
+            plural_first_camel,
+            singular_name_snake,
+            plural_name_snake
+        )
+        
+        
+        
         
         
         #=====================================

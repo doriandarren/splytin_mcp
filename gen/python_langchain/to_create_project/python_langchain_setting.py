@@ -132,7 +132,7 @@ class Settings:
         self.memory_database = (
             self.base_dir / os.getenv(
                 "OLLAMA_MEMORY_DATABASE",
-                "src/storage/memory.db"
+                "src/storage/memory.sqlite3"
             )
         ).resolve()
 
