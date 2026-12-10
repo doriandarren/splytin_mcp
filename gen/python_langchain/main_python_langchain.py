@@ -1,6 +1,6 @@
 from gen.python_langchain.to_create_project.start_project_python_langchain import StartProjectPythonLangchain
 from helpers.helper_print import HelperPrint
-from helpers.helper_menu import menu_list
+from helpers.helper_menu import HelperMenu, menu_list
 
 
 class MainPythonLangchain:
@@ -11,7 +11,7 @@ class MainPythonLangchain:
         while True:
             HelperPrint.print_header("PYTHON LANGCHAIN")
 
-            str_input = menu_list(
+            str_input = HelperMenu.menu_list(
                 "¿Qué quieres crear?: ",
                 [
                     {"name": "Proyecto", "value": "project"},

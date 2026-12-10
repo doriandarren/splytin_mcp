@@ -38,6 +38,15 @@ OLLAMA_MODEL=gpt-oss:20b
 ##-------------
 OLLAMA_TEMPERATURE=0
 
+##-----------------------------
+## OLLAMA MEMORY
+##-----------------------------
+OLLAMA_MEMORY_ENABLED=true
+OLLAMA_MEMORY_DATABASE=src/storage/memory.db
+OLLAMA_MEMORY_SESSION_ID=default
+OLLAMA_MEMORY_MAX_MESSAGES=50
+
+
 '''
 
         # Crear el archivo
@@ -72,6 +81,15 @@ OLLAMA_MODEL=llama3:latest
 ## TEMPERATURE
 ##-------------
 OLLAMA_TEMPERATURE=0
+
+##-----------------------------
+## OLLAMA MEMORY
+##-----------------------------
+OLLAMA_MEMORY_ENABLED=true
+OLLAMA_MEMORY_DATABASE=src/storage/memory.db
+OLLAMA_MEMORY_SESSION_ID=default
+OLLAMA_MEMORY_MAX_MESSAGES=50
+
 '''
 
         # Crear el archivo

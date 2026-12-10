@@ -304,6 +304,16 @@ screenshots/
 *.backup
 *.dump
 
+
+# ==================================================
+# AI MEMORY
+# ==================================================
+src/storage/memory.db
+src/storage/memory.db-journal
+src/storage/memory.db-wal
+src/storage/memory.db-shm
+
+
 # ------------------------------------
 # Keep Essential Project Files
 # ------------------------------------

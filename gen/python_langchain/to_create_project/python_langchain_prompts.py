@@ -15,17 +15,14 @@ class PythonLangchainPrompts:
         plural_name_snake
     ):
 
+        # Create init
         self.create_init(
             full_path,
-            singular_name,
-            plural_name,
-            singular_first_camel,
-            plural_first_camel,
-            singular_name_snake,
             plural_name_snake
         )
 
 
+        # setting
         self.create_setting_py(
             full_path,
             singular_name,
@@ -42,11 +39,6 @@ class PythonLangchainPrompts:
     def create_init(
         self,
         full_path,
-        singular_name,
-        plural_name,
-        singular_first_camel,
-        plural_first_camel,
-        singular_name_snake,
         plural_name_snake
     ):
         """

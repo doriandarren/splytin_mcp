@@ -98,6 +98,7 @@ from langchain_core.messages import (
 
 from {plural_name_snake}.config.settings import Settings
 from {plural_name_snake}.helpers.helper_agent_tools import HelperAgentTools
+from {plural_name_snake}.repositories.memory_repository import MemoryRepository
 
 
 class OllamaClient:
@@ -110,7 +111,7 @@ class OllamaClient:
         self.settings = Settings()
         self.model = model or self.settings.model
         self.max_rounds = max_rounds
-        self.project_path = None
+        self.project_path: str | Path | None = None
 
         # Configuración de Ollama
         self.llm = ChatOllama(
@@ -137,8 +138,28 @@ class OllamaClient:
             for tool in self.tools
         }}
 
-        # Historial
+        # ==================================================
+        # MEMORY
+        # ==================================================
+
+        self.memory: MemoryRepository | None = None
         self.history: list[BaseMessage] = []
+
+        if self.settings.memory_enabled:
+
+            self.memory = MemoryRepository(
+                database_path=self.settings.memory_database,
+                session_id=self.settings.memory_session_id,
+            )
+
+            self.history = self.memory.load(
+                max_messages=self.settings.memory_max_messages
+            )
+
+            print(
+                f"[OllamaClient] Memoria cargada: "
+                f"{{len(self.history)}} mensajes"
+            )
 
     def invoke(self, prompt: str, question: str) -> str:
         """
@@ -148,14 +169,22 @@ class OllamaClient:
         ejecutar herramientas cuando sea necesario.
         """
 
+        # Limitar historial enviado al modelo
+        self.trim_history(
+            self.settings.memory_max_messages
+        )
+
+        # Intercambio actual
+        exchange: list[BaseMessage] = [
+            HumanMessage(content=question)
+        ]
+
+        # Construir contexto
         messages: list[BaseMessage] = [
             SystemMessage(content=prompt),
             *self.history,
-            HumanMessage(content=question),
+            *exchange,
         ]
-
-        # Guardar pregunta actual
-        self.history.append(HumanMessage(content=question))
 
         for round_number in range(1, self.max_rounds + 1):
 
@@ -169,28 +198,62 @@ class OllamaClient:
                 response = self.llm_with_tools.invoke(messages)
 
             except Exception as e:
+
                 error = f"Error al consultar Ollama: {{e}}"
+
                 print(f"[OllamaClient] {{error}}")
+
+                return error
+
+            # Comprobar el tipo de respuesta
+            if not isinstance(response, AIMessage):
+
+                error = "Ollama no devolvió un AIMessage válido."
+
+                print(f"[OllamaClient] {{error}}")
+
                 return error
 
             # Guardar respuesta en la conversación actual
             messages.append(response)
+            exchange.append(response)
 
             # Si no hay herramientas, devolver respuesta
             if not response.tool_calls:
 
                 answer = self._get_text(response.content)
 
-                self.history = messages[1:]
+                self.save_history(exchange)
 
                 return answer
+
+            # Validar identificadores antes de ejecutar
+            # cualquier herramienta de esta ronda
+            call_ids = [
+                tool_call.get("id")
+                for tool_call in response.tool_calls
+            ]
+
+            if (
+                any(not call_id for call_id in call_ids)
+                or len(set(call_ids)) != len(call_ids)
+            ):
+
+                error = (
+                    "Ollama devolvió identificadores "
+                    "de herramientas inválidos."
+                )
+
+                print(f"[OllamaClient] {{error}}")
+
+                return error
 
             # Ejecutar herramientas solicitadas
             for tool_call in response.tool_calls:
 
                 name = tool_call["name"]
                 arguments = tool_call["args"]
-                call_id = tool_call["id"]
+                call_id = str(tool_call["id"])
 
                 print(f"\\n🔧 Ejecutando: {{name}}")
                 print(f"📥 Argumentos: {{arguments}}")
@@ -198,9 +261,11 @@ class OllamaClient:
                 tool = self.tools_map.get(name)
 
                 if tool is None:
+
                     result = f"Herramienta no disponible: {{name}}"
 
                 else:
+
                     try:
 
                         if name in {{
@@ -210,11 +275,14 @@ class OllamaClient:
                             "search_file",
                             "glob",
                         }}:
-                            arguments = self.resolve_tool_path(arguments)
+                            arguments = self.resolve_tool_path(
+                                arguments
+                            )
 
                         result = tool.invoke(arguments)
 
                     except Exception as e:
+
                         result = f"Error ejecutando {{name}}: {{e}}"
 
                 # Limitar información enviada a Ollama
@@ -223,6 +291,7 @@ class OllamaClient:
                 max_chars = 12000
 
                 if len(result_text) > max_chars:
+
                     result_text = (
                         result_text[:max_chars]
                         + "\\n\\n[Resultado truncado. "
@@ -235,18 +304,25 @@ class OllamaClient:
                 # Devolver resultado a Ollama
                 tool_message = ToolMessage(
                     content=result_text,
-                    tool_call_id=str(call_id),
+                    tool_call_id=call_id,
                 )
 
                 messages.append(tool_message)
+                exchange.append(tool_message)
 
         # Límite de rondas
-        self.history = messages[1:]
-
-        return (
+        answer = (
             f"Se alcanzó el límite de "
             f"{{self.max_rounds}} rondas."
         )
+
+        exchange.append(
+            AIMessage(content=answer)
+        )
+
+        self.save_history(exchange)
+
+        return answer
 
     @staticmethod
     def _get_text(content) -> str:
@@ -258,6 +334,7 @@ class OllamaClient:
             return content
 
         if isinstance(content, list):
+
             return "\\n".join(
                 item.get("text", "")
                 if isinstance(item, dict)
@@ -268,6 +345,10 @@ class OllamaClient:
         return str(content)
 
     def resolve_tool_path(self, arguments: dict) -> dict:
+        """
+        Resuelve las rutas relativas al proyecto actual.
+        """
+
         if not self.project_path:
             return arguments
 
@@ -284,38 +365,114 @@ class OllamaClient:
             "path": str(path.resolve()),
         }}
 
+    # ==================================================
+    # MEMORY
+    # ==================================================
+
+    def save_history(
+        self,
+        messages: list[BaseMessage],
+    ) -> None:
+        """
+        Guarda el intercambio actual en memoria
+        y en la base de datos.
+        """
+
+        self.history.extend(messages)
+
+        if self.memory is not None:
+
+            try:
+
+                self.memory.save(messages)
+
+            except Exception as e:
+
+                print(
+                    f"[OllamaClient] "
+                    f"Error guardando memoria: {{e}}"
+                )
+
+        self.trim_history(
+            self.settings.memory_max_messages
+        )
+
     def clear_history(self) -> None:
         """
-        Limpia el historial.
+        Limpia el historial temporal y persistente.
         """
+
+        if self.memory is not None:
+            self.memory.clear()
+
         self.history.clear()
 
-    def get_history(self):
+    def get_history(self) -> list[BaseMessage]:
         """
-        Devuelve el historial.
+        Devuelve el historial disponible en memoria.
         """
+
         return self.history.copy()
 
     def trim_history(self, max_messages: int = 20) -> None:
         """
         Limita el historial conservando intercambios
         completos de herramientas.
+
+        No elimina mensajes de la base de datos.
         """
 
         if max_messages <= 0:
-            self.clear_history()
+
+            self.history = []
+
             return
 
-        history = self.history[-max_messages:]
+        exchanges: list[list[BaseMessage]] = []
+        current_exchange: list[BaseMessage] = []
 
-        # Evitar comenzar con respuestas de herramientas
-        # o llamadas incompletas.
-        while history and not isinstance(
-            history[0], HumanMessage
-        ):
-            history.pop(0)
+        # Agrupar mensajes por intercambios completos
+        for message in self.history:
 
-        self.history = history
+            if isinstance(message, HumanMessage):
+
+                if current_exchange:
+                    exchanges.append(current_exchange)
+
+                current_exchange = [message]
+
+            elif current_exchange:
+
+                current_exchange.append(message)
+
+        if current_exchange:
+            exchanges.append(current_exchange)
+
+        # Seleccionar los intercambios más recientes
+        selected: list[list[BaseMessage]] = []
+        total_messages = 0
+
+        for exchange in reversed(exchanges):
+
+            if (
+                selected
+                and total_messages + len(exchange) > max_messages
+            ):
+                break
+
+            selected.append(exchange)
+
+            total_messages += len(exchange)
+
+            if total_messages >= max_messages:
+                break
+
+        # Restaurar orden cronológico
+        self.history = [
+            message
+            for exchange in reversed(selected)
+            for message in exchange
+        ]
 '''
 
             # Crear el archivo

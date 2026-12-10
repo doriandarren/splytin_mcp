@@ -87,6 +87,7 @@ class PythonLangchainSetting:
         content = f'''# {plural_name_snake}/config/settings.py
 import os
 
+from pathlib import Path
 from dotenv import load_dotenv
 
 
@@ -95,6 +96,13 @@ class Settings:
     def __init__(self):
 
         load_dotenv()
+
+        # Directorio raíz del proyecto
+        self.base_dir = Path(__file__).resolve().parents[2]
+
+        # ==================================================
+        # OLLAMA
+        # ==================================================
 
         self.base_url = os.getenv(
             "OLLAMA_BASE_URL",
@@ -109,6 +117,42 @@ class Settings:
         self.temperature = float(
             os.getenv("OLLAMA_TEMPERATURE", "0")
         )
+
+        # ==================================================
+        # MEMORY
+        # ==================================================
+
+        self.memory_enabled = (
+            os.getenv(
+                "OLLAMA_MEMORY_ENABLED",
+                "true"
+            ).strip().lower() in ("true", "1", "yes")
+        )
+
+        self.memory_database = (
+            self.base_dir / os.getenv(
+                "OLLAMA_MEMORY_DATABASE",
+                "src/storage/memory.db"
+            )
+        ).resolve()
+
+        self.memory_session_id = os.getenv(
+            "OLLAMA_MEMORY_SESSION_ID",
+            "default"
+        )
+
+        self.memory_max_messages = int(
+            os.getenv(
+                "OLLAMA_MEMORY_MAX_MESSAGES",
+                "50"
+            )
+        )
+
+        if self.memory_max_messages < 1:
+            raise ValueError(
+                "OLLAMA_MEMORY_MAX_MESSAGES debe ser mayor que 0"
+            )
+
 '''
 
         # Crear el archivo
