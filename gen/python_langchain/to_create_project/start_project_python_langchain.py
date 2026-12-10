@@ -98,7 +98,7 @@ class StartProjectPythonLangchain:
         # Env
         #=====================================
         obj = PythonLangchainEnv()
-        obj.invoke(full_path)
+        obj.invoke(full_path, plural_name_snake)
         
         
         

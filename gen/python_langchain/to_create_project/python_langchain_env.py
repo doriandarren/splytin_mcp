@@ -5,12 +5,12 @@ from helpers.helper_file import HelperFile
 class PythonLangchainEnv:
     
     
-    def invoke(self, full_path):
-        self.create_env(full_path)
-        self.create_env_example(full_path)
+    def invoke(self, full_path, plural_name_snake):
+        self.create_env(full_path, plural_name_snake)
+        self.create_env_example(full_path, plural_name_snake)
     
 
-    def create_env(self, full_path):
+    def create_env(self, full_path, plural_name_snake):
         """
         Genera el archivo.
         """
@@ -42,12 +42,13 @@ OLLAMA_TEMPERATURE=0
 ## OLLAMA MEMORY
 ##-----------------------------
 OLLAMA_MEMORY_ENABLED=true
-OLLAMA_MEMORY_DATABASE=src/storage/memory.sqlite3
+OLLAMA_MEMORY_DATABASE=__PLURAL_NAME_SNAKE__/storage/memory.sqlite3
 OLLAMA_MEMORY_SESSION_ID=default
 OLLAMA_MEMORY_MAX_MESSAGES=50
 
 
 '''
+        content = content.replace("__PLURAL_NAME_SNAKE__", plural_name_snake)
 
         # Crear el archivo
         HelperFile.write(
@@ -59,7 +60,7 @@ OLLAMA_MEMORY_MAX_MESSAGES=50
     
     
     
-    def create_env_example(self, full_path):
+    def create_env_example(self, full_path, plural_name_snake):
         """
         Genera el archivo.
         """
@@ -86,11 +87,12 @@ OLLAMA_TEMPERATURE=0
 ## OLLAMA MEMORY
 ##-----------------------------
 OLLAMA_MEMORY_ENABLED=true
-OLLAMA_MEMORY_DATABASE=src/storage/memory.sqlite3
+OLLAMA_MEMORY_DATABASE=__PLURAL_NAME_SNAKE__/storage/memory.sqlite3
 OLLAMA_MEMORY_SESSION_ID=default
 OLLAMA_MEMORY_MAX_MESSAGES=50
 
 '''
+        content = content.replace("__PLURAL_NAME_SNAKE__", plural_name_snake)
 
         # Crear el archivo
         HelperFile.write(
