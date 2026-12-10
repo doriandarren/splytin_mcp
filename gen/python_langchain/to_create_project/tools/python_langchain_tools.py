@@ -1,4 +1,5 @@
 import os
+from gen.python_langchain.to_create_project.tools.python_lanchain_read_image import PythonLangchainReadImage
 from gen.python_langchain.to_create_project.tools.python_langchain_glob import PythonLangchainGlob
 from gen.python_langchain.to_create_project.tools.python_langchain_list_files import PythonLangchainListFiles
 from gen.python_langchain.to_create_project.tools.python_langchain_read_file import PythonLangchainReadFile
@@ -56,6 +57,13 @@ class PythonLangchainTools:
         # Write file
         obj = PythonLangchainWriteFile()
         obj.invoke(full_path, plural_name_snake)
+        
+        
+        # Read Image
+        obj = PythonLangchainReadImage()
+        obj.invoke(full_path, plural_name_snake)
+        
+        
 
 
 

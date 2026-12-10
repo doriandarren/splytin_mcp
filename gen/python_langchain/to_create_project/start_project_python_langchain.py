@@ -1,5 +1,8 @@
 import os
 from dotenv import load_dotenv
+from gen.python_langchain.to_create_project.llm.python_langchain_ollama_client import PythonLangchainOllamaClient
+from gen.python_langchain.to_create_project.llm.python_langchain_ollama_init import PythonLangchainOllamaInit
+from gen.python_langchain.to_create_project.llm.python_langchain_ollama_vision import PythonLangchainOllamaVision
 from gen.python_langchain.to_create_project.helpers.python_langchain_helper_init import PythonLangchainHelperInit
 from gen.python_langchain.to_create_project.main.python_langchain_cli import PythonLangchainCli
 from gen.python_langchain.to_create_project.main.python_langchain_main_init import PythonLangchainMainInit
@@ -12,7 +15,6 @@ from gen.python_langchain.to_create_project.python_langchain_gitignore import Py
 from gen.python_langchain.to_create_project.helpers.python_langchain_helper_print import PythonLangchainHelperPrint
 from gen.python_langchain.to_create_project.helpers.python_langchain_helper_agent_tools import PythonLangchainHelperAgentTools
 from gen.python_langchain.to_create_project.python_langchain_install_package import PythonLangchainInstallPackage
-from gen.python_langchain.to_create_project.python_langchain_ollama import PythonLangchainOllama
 from gen.python_langchain.to_create_project.python_langchain_prompts import PythonLangchainPrompts
 from gen.python_langchain.to_create_project.python_langchain_readme import PythonLangchainReadme
 from gen.python_langchain.to_create_project.python_langchain_repository import PythonLangchainRepository
@@ -174,9 +176,26 @@ class StartProjectPythonLangchain:
         
         
         #=====================================
-        # Ollama
+        # llm
         #=====================================
-        obj = PythonLangchainOllama()
+        
+        obj = PythonLangchainOllamaInit()
+        obj.invoke(full_path, plural_name_snake)
+        
+        # Ollama Client
+        obj = PythonLangchainOllamaClient()
+        obj.invoke(
+            full_path,
+            singular_name,
+            plural_name,
+            singular_first_camel,
+            plural_first_camel,
+            singular_name_snake,
+            plural_name_snake
+        )
+        
+        # Ollama Vision
+        obj = PythonLangchainOllamaVision()
         obj.invoke(
             full_path,
             singular_name,

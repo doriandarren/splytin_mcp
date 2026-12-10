@@ -31,6 +31,14 @@ OLLAMA_BASE_URL=http://127.0.0.1:11434
 OLLAMA_MODEL=gpt-oss:20b
 #OLLAMA_MODEL=llama3:latest
 #OLLAMA_MODEL=qwen2.5-coder:7b
+#OLLAMA_MODEL=qwen3.5:9b
+
+
+##-------------
+## VISION MODELS
+##-------------
+OLLAMA_VISION_MODEL=qwen3.5:9b
+
 
 
 ##-------------
@@ -72,11 +80,22 @@ OLLAMA_MEMORY_MAX_MESSAGES=50
 ##-------------
 OLLAMA_BASE_URL=http://localhost:11434
 
+
 ##-------------
 ## MODELS
 ##-------------
-OLLAMA_MODEL=llama3:latest
-#OLLAMA_MODEL=gpt-oss:20b
+OLLAMA_MODEL=gpt-oss:20b
+#OLLAMA_MODEL=llama3:latest
+#OLLAMA_MODEL=qwen2.5-coder:7b
+#OLLAMA_MODEL=qwen3.5:9b
+
+
+##-------------
+## VISION MODELS
+##-------------
+OLLAMA_VISION_MODEL=qwen3.5:9b
+
+
 
 ##-------------
 ## TEMPERATURE

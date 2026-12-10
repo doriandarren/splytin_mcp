@@ -152,6 +152,12 @@ class Settings:
             raise ValueError(
                 "OLLAMA_MEMORY_MAX_MESSAGES debe ser mayor que 0"
             )
+            
+        
+        self.vision_model = os.getenv(
+            "OLLAMA_VISION_MODEL",
+            "qwen3.5:9b",
+        )
 
 '''
 

@@ -20,6 +20,7 @@ from {plural_name_snake}.tools.run_bash import RunBash
 from {plural_name_snake}.tools.search_file import SearchFile
 from {plural_name_snake}.tools.web_search import WebSearch
 from {plural_name_snake}.tools.write_file import WriteFile
+from {plural_name_snake}.tools.read_image import ReadImage
 
 
 class HelperAgentTools:
@@ -37,6 +38,7 @@ class HelperAgentTools:
             Glob().as_langchain_tool(),
             RunBash().as_langchain_tool(),
             WebSearch().as_langchain_tool(),
+            ReadImage().as_langchain_tool(),
         ]
 
     @staticmethod
@@ -50,6 +52,7 @@ class HelperAgentTools:
             SearchFile().as_langchain_tool(),
             Glob().as_langchain_tool(),
             WebSearch().as_langchain_tool(),
+            ReadImage().as_langchain_tool(),
         ]
 
     @staticmethod
@@ -64,8 +67,18 @@ class HelperAgentTools:
             SearchFile().as_langchain_tool(),
             Glob().as_langchain_tool(),
             RunBash().as_langchain_tool(),
+            ReadImage().as_langchain_tool(),
         ]
+    
+    @staticmethod
+    def vision() -> list[BaseTool]:
+        """
+        Devuelve herramientas de análisis visual.
+        """
 
+        return [
+            ReadImage().as_langchain_tool(),
+        ]
 '''
 
         # Crear el archivo
