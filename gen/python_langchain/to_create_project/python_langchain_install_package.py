@@ -22,7 +22,8 @@ class PythonLangchainInstallPackage:
             "ddgs",
             "python-dotenv",
             "rich",
-            "prompt-toolkit"
+            "prompt-toolkit",
+            "Pillow",
         ]
 
         HelperPrint.run_command(

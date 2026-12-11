@@ -119,6 +119,6 @@ class ReadImage:
         # Crear el archivo
         HelperFile.write(
             folder_path=folder_path,
-            file_name="X.py",
+            file_name="read_image.py",
             content=content
         )
