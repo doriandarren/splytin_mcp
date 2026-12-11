@@ -24,6 +24,7 @@ class PythonLangchainInstallPackage:
             "rich",
             "prompt-toolkit",
             "Pillow",
+            "PyMuPDF"
         ]
 
         HelperPrint.run_command(

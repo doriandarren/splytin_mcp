@@ -9,7 +9,7 @@ class PythonLangchainReadImage:
         Genera el archivo.
         """
 
-        folder_path = os.path.join(full_path, plural_name_snake, "tools")
+        folder_path = os.path.join(full_path, plural_name_snake, "tools", "images")
 
         content = r'''from pathlib import Path
 

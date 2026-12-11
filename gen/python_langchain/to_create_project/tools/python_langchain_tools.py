@@ -1,12 +1,26 @@
 import os
-from gen.python_langchain.to_create_project.tools.python_lanchain_read_image import PythonLangchainReadImage
-from gen.python_langchain.to_create_project.tools.python_langchain_glob import PythonLangchainGlob
-from gen.python_langchain.to_create_project.tools.python_langchain_list_files import PythonLangchainListFiles
-from gen.python_langchain.to_create_project.tools.python_langchain_read_file import PythonLangchainReadFile
-from gen.python_langchain.to_create_project.tools.python_langchain_run_bash import PythonLangchainRunBash
-from gen.python_langchain.to_create_project.tools.python_langchain_search_file import PythonLangchainSearchFile
-from gen.python_langchain.to_create_project.tools.python_langchain_web_search import PythonLangchainWebSearch
-from gen.python_langchain.to_create_project.tools.python_langchain_write_file import PythonLangchainWriteFile
+from gen.python_langchain.to_create_project.tools.images.python_langchain_read_image import PythonLangchainReadImage
+from gen.python_langchain.to_create_project.tools.files.python_langchain_glob import PythonLangchainGlob
+from gen.python_langchain.to_create_project.tools.files.python_langchain_list_files import PythonLangchainListFiles
+from gen.python_langchain.to_create_project.tools.files.python_langchain_read_file import PythonLangchainReadFile
+from gen.python_langchain.to_create_project.tools.pdf.python_langchain_compress_pdf import PythonLangchainCompressPdf
+from gen.python_langchain.to_create_project.tools.pdf.python_langchain_create_pdf import PythonLangchainCreatePdf
+from gen.python_langchain.to_create_project.tools.pdf.python_langchain_delete_pdf import PythonLangchainDeletePdf
+from gen.python_langchain.to_create_project.tools.pdf.python_langchain_extract_pdf import PythonLangchainExtractPdf
+from gen.python_langchain.to_create_project.tools.pdf.python_langchain_helper_pdf import PythonLangchainHelperPdf
+from gen.python_langchain.to_create_project.tools.pdf.python_langchain_image_to_pdf import PythonLangchainImageToPdf
+from gen.python_langchain.to_create_project.tools.pdf.python_langchain_merge_pdf import PythonLangchainMergePdf
+from gen.python_langchain.to_create_project.tools.pdf.python_langchain_pdf_info import PythonLangchainPdfInfo
+from gen.python_langchain.to_create_project.tools.pdf.python_langchain_pdf_to_image import PythonLangchainPdfToImage
+from gen.python_langchain.to_create_project.tools.pdf.python_langchain_protect_pdf import PythonLangchainProtectPdf
+from gen.python_langchain.to_create_project.tools.pdf.python_langchain_read_pdf import PythonLangchainReadPdf
+from gen.python_langchain.to_create_project.tools.console.python_langchain_run_bash import PythonLangchainRunBash
+from gen.python_langchain.to_create_project.tools.files.python_langchain_search_file import PythonLangchainSearchFile
+from gen.python_langchain.to_create_project.tools.internet.python_langchain_web_search import PythonLangchainWebSearch
+from gen.python_langchain.to_create_project.tools.files.python_langchain_write_file import PythonLangchainWriteFile
+from gen.python_langchain.to_create_project.tools.pdf.python_langchain_rotate_pdf import PythonLangchainRotatePdf
+from gen.python_langchain.to_create_project.tools.pdf.python_langchain_split_pdf import PythonLangchainSplitPdf
+from gen.python_langchain.to_create_project.tools.pdf.python_langchain_update_pdf import PythonLangchainUpdatePdf
 from helpers.helper_file import HelperFile
 
 
@@ -27,6 +41,10 @@ class PythonLangchainTools:
         
         self.create_tool_py(full_path, plural_name_snake)
         
+        
+        #========================================
+        # FILES
+        #========================================
         # Tool Glob
         obj = PythonLangchainGlob()
         obj.invoke(full_path, plural_name_snake)
@@ -39,28 +57,104 @@ class PythonLangchainTools:
         obj = PythonLangchainReadFile()
         obj.invoke(full_path, plural_name_snake)
 
-
-        # Run Bash
-        obj = PythonLangchainRunBash()
-        obj.invoke(full_path, plural_name_snake)
-        
         
         # Search File
         obj = PythonLangchainSearchFile()
         obj.invoke(full_path, plural_name_snake)
         
-        # Web Search 
-        obj = PythonLangchainWebSearch()
-        obj.invoke(full_path, plural_name_snake)
-
-
+        
         # Write file
         obj = PythonLangchainWriteFile()
         obj.invoke(full_path, plural_name_snake)
         
         
+        
+        #========================================
+        # CONSOLE
+        #========================================
+        # Run Bash
+        obj = PythonLangchainRunBash()
+        obj.invoke(full_path, plural_name_snake)
+        
+        
+        
+        #========================================
+        # PDF
+        #========================================
+        # Web Search 
+        obj = PythonLangchainWebSearch()
+        obj.invoke(full_path, plural_name_snake)
+        
+        
+        
+        
+        #========================================
+        # IMAGE
+        #========================================
         # Read Image
         obj = PythonLangchainReadImage()
+        obj.invoke(full_path, plural_name_snake)
+        
+        
+        
+        #========================================
+        # PDF
+        #========================================
+        
+        # Helper PDF
+        obj = PythonLangchainHelperPdf()
+        obj.invoke(full_path, plural_name_snake)
+
+        # Create PDF
+        obj = PythonLangchainCreatePdf()
+        obj.invoke(full_path, plural_name_snake)
+
+        # Read PDF
+        obj = PythonLangchainReadPdf()
+        obj.invoke(full_path, plural_name_snake)
+
+        # Update PDF
+        obj = PythonLangchainUpdatePdf()
+        obj.invoke(full_path, plural_name_snake)
+
+        # Delete PDF
+        obj = PythonLangchainDeletePdf()
+        obj.invoke(full_path, plural_name_snake)
+
+        # Merge PDF
+        obj = PythonLangchainMergePdf()
+        obj.invoke(full_path, plural_name_snake)
+
+        # Split PDF
+        obj = PythonLangchainSplitPdf()
+        obj.invoke(full_path, plural_name_snake)
+
+        # Extract PDF
+        obj = PythonLangchainExtractPdf()
+        obj.invoke(full_path, plural_name_snake)
+
+        # Rotate PDF
+        obj = PythonLangchainRotatePdf()
+        obj.invoke(full_path, plural_name_snake)
+
+        # Compress PDF
+        obj = PythonLangchainCompressPdf()
+        obj.invoke(full_path, plural_name_snake)
+
+        # Protect PDF
+        obj = PythonLangchainProtectPdf()
+        obj.invoke(full_path, plural_name_snake)
+
+        # PDF To Image
+        obj = PythonLangchainPdfToImage()
+        obj.invoke(full_path, plural_name_snake)
+
+        # Image To PDF
+        obj = PythonLangchainImageToPdf()
+        obj.invoke(full_path, plural_name_snake)
+
+        # PDF Info
+        obj = PythonLangchainPdfInfo()
         obj.invoke(full_path, plural_name_snake)
         
         

@@ -9,11 +9,11 @@ class PythonLangchainListFiles:
         Genera el archivo.
         """
 
-        folder_path = os.path.join(full_path, plural_name_snake, "tools")
+        folder_path = os.path.join(full_path, plural_name_snake, "tools", "files")
 
         content = r'''import json
 
-from .tool import Tool, definition
+from __PLURAL_NAME_SNAKE__.tools.tool import Tool, definition
 
 
 class ListFiles(Tool):
@@ -29,6 +29,8 @@ class ListFiles(Tool):
         ]
         return json.dumps({"path": str(path), "entries": entries}, ensure_ascii=False)
 '''
+
+        content = content.replace("__PLURAL_NAME_SNAKE__", plural_name_snake)
 
         # Crear el archivo
         HelperFile.write(

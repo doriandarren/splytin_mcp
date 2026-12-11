@@ -9,12 +9,12 @@ class PythonLangchainGlob:
         Genera el archivo.
         """
 
-        folder_path = os.path.join(full_path, plural_name_snake, "tools")
+        folder_path = os.path.join(full_path, plural_name_snake, "tools", "files")
 
         content = r'''
 import json
 import glob
-from .tool import Tool, definition
+from __PLURAL_NAME_SNAKE__.tools.tool import Tool, definition
 
 
 class Glob(Tool):
@@ -26,6 +26,8 @@ class Glob(Tool):
         paths = sorted(glob.glob(str(self.path(arguments["pattern"]))))
         return json.dumps({"paths": paths}, ensure_ascii=False)
 '''
+
+        content = content.replace("__PLURAL_NAME_SNAKE__", plural_name_snake)
 
         # Crear el archivo
         HelperFile.write(

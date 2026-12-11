@@ -9,7 +9,7 @@ class PythonLangchainRunBash:
         Genera el archivo.
         """
 
-        folder_path = os.path.join(full_path, plural_name_snake, "tools")
+        folder_path = os.path.join(full_path, plural_name_snake, "tools", "console")
 
         content = r'''import json
 import os

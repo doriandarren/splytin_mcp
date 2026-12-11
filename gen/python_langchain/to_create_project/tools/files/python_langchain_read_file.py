@@ -9,11 +9,9 @@ class PythonLangchainReadFile:
         Genera el archivo.
         """
 
-        folder_path = os.path.join(full_path, plural_name_snake, "tools")
+        folder_path = os.path.join(full_path, plural_name_snake, "tools", "files")
 
-        content = r'''
-from .tool import Tool, definition
-
+        content = r'''from __PLURAL_NAME_SNAKE__.tools.tool import Tool, definition
 
 class ReadFile(Tool):
     def definition(self) -> dict:
@@ -24,6 +22,9 @@ class ReadFile(Tool):
         return self.path(arguments["path"]).read_text(encoding="utf-8")
 '''
 
+        content = content.replace("__PLURAL_NAME_SNAKE__", plural_name_snake)
+        
+        
         # Crear el archivo
         HelperFile.write(
             folder_path=folder_path,

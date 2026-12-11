@@ -9,11 +9,11 @@ class PythonLangchainWebSearch:
         Genera el archivo.
         """
 
-        folder_path = os.path.join(full_path, plural_name_snake, "tools")
+        folder_path = os.path.join(full_path, plural_name_snake, "tools", "internet")
 
         content = r'''
 from ddgs import DDGS
-from .tool import Tool, definition
+from __PLURAL_NAME_SNAKE__.tools.tool import Tool, definition
 
 
 class WebSearch(Tool):
@@ -61,6 +61,8 @@ class WebSearch(Tool):
         except Exception as error:
             return f"Error al buscar en Internet: {error}"
 '''
+
+        content = content.replace("__PLURAL_NAME_SNAKE__", plural_name_snake)
 
         # Crear el archivo
         HelperFile.write(
