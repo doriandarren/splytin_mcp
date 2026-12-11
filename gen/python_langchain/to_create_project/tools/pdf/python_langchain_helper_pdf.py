@@ -9,7 +9,7 @@ class PythonLangchainHelperPdf:
         Genera el archivo helper_pdf.py.
         """
 
-        folder_path = os.path.join(full_path, plural_name_snake, "tools", "pdf")
+        folder_path = os.path.join(full_path, plural_name_snake, "helpers")
 
         content = r'''from html import escape
 from io import BytesIO
@@ -30,13 +30,16 @@ class HelperPdf:
 
     @staticmethod
     def root() -> Path:
-        # Ejecutar la aplicación desde la raíz del proyecto autorizado.
-        return Path.cwd().resolve()
+        # Raíz del proyecto generado, independiente del directorio de ejecución.
+        return Path(__file__).resolve().parents[3]
 
     @classmethod
     def resolve(cls, path: str | Path) -> Path:
         if not str(path).strip():
             raise ValueError("La ruta no puede estar vacía.")
+
+        if "\0" in str(path) or "://" in str(path):
+            raise ValueError("Solo se admiten rutas locales.")
 
         root = cls.root()
         candidate = Path(path).expanduser()

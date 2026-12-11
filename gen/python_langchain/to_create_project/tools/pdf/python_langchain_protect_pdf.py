@@ -11,11 +11,9 @@ class PythonLangchainProtectPdf:
 
         folder_path = os.path.join(full_path, plural_name_snake, "tools", "pdf")
 
-        content = r'''from pathlib import Path
+        content = r'''import pymupdf
 
-import pymupdf
-from langchain_core.tools import BaseTool, StructuredTool
-
+from __PLURAL_NAME_SNAKE__.tools.tool import Tool
 from __PLURAL_NAME_SNAKE__.helpers.helper_pdf import HelperPdf
 
 import getpass
@@ -24,13 +22,21 @@ import warnings
 from __PLURAL_NAME_SNAKE__.helpers.helper_print import HelperPrint
 
 
-class ProtectPdf:
+class ProtectPdf(Tool):
+
+    NAME = 'protect_pdf'
+
+    DESCRIPTION = (
+        'Crea una copia PDF cifrada AES-256 en output_path. Solicita la contraseña '
+        'directamente al usuario por terminal sin mostrarla. No recibe contraseñas como '
+        'argumentos. Requiere terminal interactiva, conserva el original y no sobrescribe.'
+    )
 
     def invoke(self, path: str, output_path: str) -> str:
         """Protege un nuevo PDF mediante contraseña de apertura AES-256."""
         try:
-            output = HelperPdf.output_file(output_path)
-            with HelperPdf.open_pdf(path) as document:
+            output = HelperPdf.output_file(self.path(output_path))
+            with HelperPdf.open_pdf(self.path(path)) as document:
                 if not sys.stdin.isatty():
                     return "Protección no ejecutada: se requiere una terminal interactiva."
                 if not HelperPrint.confirm(f"¿Crear una copia cifrada en {output}?"):
@@ -62,14 +68,7 @@ class ProtectPdf:
             return "Protección cancelada por el usuario."
         except Exception as error:
             # Evitar exponer datos del mecanismo de cifrado en los registros.
-            return HelperPdf.report_error("protect_pdf", RuntimeError(f"Operación fallida ({type(error).__name__})."))
-
-    def as_langchain_tool(self) -> BaseTool:
-        return StructuredTool.from_function(
-            func=self.invoke,
-            name='protect_pdf',
-            description='Crea una copia PDF cifrada AES-256 en output_path. Solicita la contraseña directamente al usuario por terminal sin mostrarla. No recibe contraseñas como argumentos. Requiere terminal interactiva, conserva el original y no sobrescribe.',
-        )
+            return HelperPdf.report_error(self.NAME, RuntimeError(f"Operación fallida ({type(error).__name__})."))
 '''
 
         content = content.replace(

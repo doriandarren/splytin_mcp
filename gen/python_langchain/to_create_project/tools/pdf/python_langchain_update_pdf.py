@@ -11,17 +11,24 @@ class PythonLangchainUpdatePdf:
 
         folder_path = os.path.join(full_path, plural_name_snake, "tools", "pdf")
 
-        content = r'''from pathlib import Path
+        content = r'''import pymupdf
 
-import pymupdf
-from langchain_core.tools import BaseTool, StructuredTool
-
+from __PLURAL_NAME_SNAKE__.tools.tool import Tool
 from __PLURAL_NAME_SNAKE__.helpers.helper_pdf import HelperPdf
 
 from typing import Literal
 
 
-class UpdatePdf:
+class UpdatePdf(Tool):
+
+    NAME = 'update_pdf'
+
+    DESCRIPTION = (
+        'Modifica un PDF creando una copia nueva (output_path obligatorio y distinto del '
+        'original). action: append_text añade páginas de texto; add_note añade una anotación '
+        'en page (desde 1); remove_pages quita las páginas indicadas en pages de la copia. No '
+        'permite sustituir párrafos existentes ni sobrescribir el original.'
+    )
 
     def invoke(
         self,
@@ -35,8 +42,8 @@ class UpdatePdf:
     ) -> str:
         """Añade contenido, notas o elimina páginas de una copia."""
         try:
-            output = HelperPdf.output_file(output_path)
-            with HelperPdf.open_pdf(path) as document:
+            output = HelperPdf.output_file(self.path(output_path))
+            with HelperPdf.open_pdf(self.path(path)) as document:
                 if action == "append_text":
                     with HelperPdf.text_document(title, content) as extra:
                         document.insert_pdf(extra)
@@ -58,14 +65,7 @@ class UpdatePdf:
                 total = document.page_count
             return f"PDF actualizado (original conservado): {output}\nPáginas: {total}"
         except Exception as error:
-            return HelperPdf.report_error("update_pdf", error)
-
-    def as_langchain_tool(self) -> BaseTool:
-        return StructuredTool.from_function(
-            func=self.invoke,
-            name='update_pdf',
-            description='Modifica un PDF creando una copia nueva (output_path obligatorio y distinto del original). action: append_text añade páginas de texto; add_note añade una anotación en page (desde 1); remove_pages quita las páginas indicadas en pages de la copia. No permite sustituir párrafos existentes ni sobrescribir el original.',
-        )
+            return HelperPdf.report_error(self.NAME, error)
 '''
 
         content = content.replace(

@@ -13,24 +13,34 @@ class PythonLangchainDeletePdf:
 
         content = r'''from pathlib import Path
 
-import pymupdf
-from langchain_core.tools import BaseTool, StructuredTool
 
+from __PLURAL_NAME_SNAKE__.tools.tool import Tool
 from __PLURAL_NAME_SNAKE__.helpers.helper_pdf import HelperPdf
 
 import sys
 from __PLURAL_NAME_SNAKE__.helpers.helper_print import HelperPrint
 
 
-class DeletePdf:
+class DeletePdf(Tool):
+
+    NAME = 'delete_pdf'
+
+    DESCRIPTION = (
+        'Elimina permanentemente un PDF dentro del proyecto, únicamente tras confirmación '
+        'humana interactiva. No es posible aprobar la eliminación desde argumentos del modelo. '
+        'No disponible en procesos sin terminal. Utilizar solo si el usuario pide eliminar ese '
+        'archivo.'
+    )
 
     def invoke(self, path: str) -> str:
         """Elimina un PDF tras confirmación explícita desde la terminal."""
         try:
             raw_path = Path(path).expanduser()
+            if not raw_path.is_absolute():
+                raw_path = self.working_directory / raw_path
             if raw_path.is_symlink():
                 raise ValueError("No se eliminan enlaces simbólicos.")
-            source = HelperPdf.input_file(path)
+            source = HelperPdf.input_file(self.path(path))
             with HelperPdf.open_pdf(source):
                 pass
             if not sys.stdin.isatty():
@@ -46,14 +56,7 @@ class DeletePdf:
                 raise IOError("No se pudo verificar la eliminación.")
             return f"PDF eliminado: {source}"
         except Exception as error:
-            return HelperPdf.report_error("delete_pdf", error)
-
-    def as_langchain_tool(self) -> BaseTool:
-        return StructuredTool.from_function(
-            func=self.invoke,
-            name='delete_pdf',
-            description='Elimina permanentemente un PDF dentro del proyecto, únicamente tras confirmación humana interactiva. No es posible aprobar la eliminación desde argumentos del modelo. No disponible en procesos sin terminal. Utilizar solo si el usuario pide eliminar ese archivo.',
-        )
+            return HelperPdf.report_error(self.NAME, error)
 '''
 
         content = content.replace(

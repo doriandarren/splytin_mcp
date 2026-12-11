@@ -11,21 +11,25 @@ class PythonLangchainCompressPdf:
 
         folder_path = os.path.join(full_path, plural_name_snake, "tools", "pdf")
 
-        content = r'''from pathlib import Path
-
-import pymupdf
-from langchain_core.tools import BaseTool, StructuredTool
-
+        content = r'''from __PLURAL_NAME_SNAKE__.tools.tool import Tool
 from __PLURAL_NAME_SNAKE__.helpers.helper_pdf import HelperPdf
 
 
-class CompressPdf:
+class CompressPdf(Tool):
+
+    NAME = 'compress_pdf'
+
+    DESCRIPTION = (
+        'Optimiza la estructura y compresión de flujos PDF sin reducir intencionadamente la '
+        'resolución de imágenes. Crea output_path y devuelve tamaños reales. No garantiza '
+        'reducción de tamaño; conserva el original.'
+    )
 
     def invoke(self, path: str, output_path: str) -> str:
         """Comprime sin reducir deliberadamente la resolución de las imágenes."""
         try:
-            source = HelperPdf.input_file(path)
-            output = HelperPdf.output_file(output_path)
+            source = HelperPdf.input_file(self.path(path))
+            output = HelperPdf.output_file(self.path(output_path))
             before = source.stat().st_size
             with HelperPdf.open_pdf(source) as document:
                 HelperPdf.save_pdf(document, output, garbage=4, deflate=True, deflate_images=True, deflate_fonts=True)
@@ -34,14 +38,7 @@ class CompressPdf:
             status = f"Reducción: {saved:.2f}%" if after < before else "No se consiguió reducir el tamaño."
             return f"PDF optimizado: {output}\nOriginal: {before} bytes\nResultado: {after} bytes\n{status}"
         except Exception as error:
-            return HelperPdf.report_error("compress_pdf", error)
-
-    def as_langchain_tool(self) -> BaseTool:
-        return StructuredTool.from_function(
-            func=self.invoke,
-            name='compress_pdf',
-            description='Optimiza la estructura y compresión de flujos PDF sin reducir intencionadamente la resolución de imágenes. Crea output_path y devuelve tamaños reales. No garantiza reducción de tamaño; conserva el original.',
-        )
+            return HelperPdf.report_error(self.NAME, error)
 '''
 
         content = content.replace(

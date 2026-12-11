@@ -11,34 +11,30 @@ class PythonLangchainExtractPdf:
 
         folder_path = os.path.join(full_path, plural_name_snake, "tools", "pdf")
 
-        content = r'''from pathlib import Path
-
-import pymupdf
-from langchain_core.tools import BaseTool, StructuredTool
-
+        content = r'''from __PLURAL_NAME_SNAKE__.tools.tool import Tool
 from __PLURAL_NAME_SNAKE__.helpers.helper_pdf import HelperPdf
 
 
-class ExtractPdf:
+class ExtractPdf(Tool):
+
+    NAME = 'extract_pdf'
+
+    DESCRIPTION = (
+        'Extrae páginas concretas de un PDF (pages es una lista de números desde 1, en el '
+        'orden deseado) y las guarda en output_path como nuevo PDF. No altera el original.'
+    )
 
     def invoke(self, path: str, pages: list[int], output_path: str) -> str:
         """Extrae las páginas indicadas en el orden solicitado."""
         try:
-            output = HelperPdf.output_file(output_path)
-            with HelperPdf.open_pdf(path) as document:
+            output = HelperPdf.output_file(self.path(output_path))
+            with HelperPdf.open_pdf(self.path(path)) as document:
                 indices = HelperPdf.page_indices(pages, document.page_count)
                 document.select(indices)
                 HelperPdf.save_pdf(document, output, garbage=3, deflate=True)
             return f"Páginas extraídas: {output}\nTotal: {len(indices)}"
         except Exception as error:
-            return HelperPdf.report_error("extract_pdf", error)
-
-    def as_langchain_tool(self) -> BaseTool:
-        return StructuredTool.from_function(
-            func=self.invoke,
-            name='extract_pdf',
-            description='Extrae páginas concretas de un PDF (pages es una lista de números desde 1, en el orden deseado) y las guarda en output_path como nuevo PDF. No altera el original.',
-        )
+            return HelperPdf.report_error(self.NAME, error)
 '''
 
         content = content.replace(

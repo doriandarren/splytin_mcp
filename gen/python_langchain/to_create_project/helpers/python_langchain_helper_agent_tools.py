@@ -45,6 +45,7 @@ from {plural_name_snake}.tools.pdf.image_to_pdf import ImageToPdf
 from {plural_name_snake}.tools.pdf.pdf_info import PdfInfo
 
 
+
 class HelperAgentTools:
 
     @staticmethod
@@ -52,24 +53,41 @@ class HelperAgentTools:
         """
         Devuelve todas las herramientas disponibles.
         """
+
         return [
-            # Files
+
+            # ==================================================
+            # FILES
+            # ==================================================
+
             ReadFile().as_langchain_tool(),
             ListFiles().as_langchain_tool(),
             WriteFile().as_langchain_tool(),
             SearchFile().as_langchain_tool(),
             Glob().as_langchain_tool(),
-            
-            # Console
+
+            # ==================================================
+            # CONSOLE
+            # ==================================================
+
             RunBash().as_langchain_tool(),
-            
-            # Images
-            ReadImage().as_langchain_tool(),
-            
-            # Internet
+
+            # ==================================================
+            # INTERNET
+            # ==================================================
+
             WebSearch().as_langchain_tool(),
-            
+
+            # ==================================================
+            # IMAGES
+            # ==================================================
+
+            ReadImage().as_langchain_tool(),
+
+            # ==================================================
             # PDF
+            # ==================================================
+
             CreatePdf().as_langchain_tool(),
             ReadPdf().as_langchain_tool(),
             UpdatePdf().as_langchain_tool(),
@@ -83,48 +101,7 @@ class HelperAgentTools:
             PdfToImage().as_langchain_tool(),
             ImageToPdf().as_langchain_tool(),
             PdfInfo().as_langchain_tool(),
-            
-        ]
 
-    @staticmethod
-    def readonly() -> list[BaseTool]:
-        """
-        Devuelve herramientas de solo lectura.
-        """
-        return [
-            ReadFile().as_langchain_tool(),
-            ListFiles().as_langchain_tool(),
-            SearchFile().as_langchain_tool(),
-            Glob().as_langchain_tool(),
-            WebSearch().as_langchain_tool(),
-            ReadImage().as_langchain_tool(),
-            ReadPdf().as_langchain_tool(),
-        ]
-
-    @staticmethod
-    def development() -> list[BaseTool]:
-        """
-        Devuelve herramientas para desarrollo.
-        """
-        return [
-            ReadFile().as_langchain_tool(),
-            ListFiles().as_langchain_tool(),
-            WriteFile().as_langchain_tool(),
-            SearchFile().as_langchain_tool(),
-            Glob().as_langchain_tool(),
-            RunBash().as_langchain_tool(),
-            ReadImage().as_langchain_tool(),
-            ReadPdf().as_langchain_tool(),
-        ]
-    
-    @staticmethod
-    def vision() -> list[BaseTool]:
-        """
-        Devuelve herramientas de análisis visual.
-        """
-
-        return [
-            ReadImage().as_langchain_tool(),
         ]
 '''
 

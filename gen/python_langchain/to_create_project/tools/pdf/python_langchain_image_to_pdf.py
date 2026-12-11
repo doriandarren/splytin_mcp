@@ -11,26 +11,33 @@ class PythonLangchainImageToPdf:
 
         folder_path = os.path.join(full_path, plural_name_snake, "tools", "pdf")
 
-        content = r'''from pathlib import Path
+        content = r'''import pymupdf
 
-import pymupdf
-from langchain_core.tools import BaseTool, StructuredTool
-
+from __PLURAL_NAME_SNAKE__.tools.tool import Tool
 from __PLURAL_NAME_SNAKE__.helpers.helper_pdf import HelperPdf
 
 from io import BytesIO
 from PIL import Image, ImageOps
 
 
-class ImageToPdf:
+class ImageToPdf(Tool):
+
+    NAME = 'image_to_pdf'
+
+    DESCRIPTION = (
+        'Convierte una o varias imágenes a un PDF A4 (una página por imagen, en el orden de '
+        'paths). Pillow detecta el formato real, incluido AVIF si está soportado. Conserva las '
+        'proporciones, fondo blanco y primer fotograma de imágenes animadas. No realiza OCR. '
+        'Crea output_path sin sobrescribir.'
+    )
 
     def invoke(self, paths: list[str], output_path: str) -> str:
         """Convierte imágenes a un documento PDF de páginas A4."""
         try:
             if not 1 <= len(paths) <= 50:
                 raise ValueError("Indica entre 1 y 50 imágenes.")
-            output = HelperPdf.output_file(output_path)
-            sources = [HelperPdf.input_file(path, pdf=False) for path in paths]
+            output = HelperPdf.output_file(self.path(output_path))
+            sources = [HelperPdf.input_file(self.path(path), pdf=False) for path in paths]
             if sum(source.stat().st_size for source in sources) > HelperPdf.MAX_OUTPUT_BYTES:
                 raise ValueError("Las imágenes de entrada superan 200 MiB en total.")
             with pymupdf.open() as document:
@@ -56,14 +63,7 @@ class ImageToPdf:
                 total = document.page_count
             return f"PDF creado a partir de imágenes: {output}\nPáginas: {total}"
         except Exception as error:
-            return HelperPdf.report_error("image_to_pdf", error)
-
-    def as_langchain_tool(self) -> BaseTool:
-        return StructuredTool.from_function(
-            func=self.invoke,
-            name='image_to_pdf',
-            description='Convierte una o varias imágenes a un PDF A4 (una página por imagen, en el orden de paths). Pillow detecta el formato real, incluido AVIF si está soportado. Conserva las proporciones, fondo blanco y primer fotograma de imágenes animadas. No realiza OCR. Crea output_path sin sobrescribir.',
-        )
+            return HelperPdf.report_error(self.NAME, error)
 '''
 
         content = content.replace(
