@@ -13,21 +13,39 @@ class PythonLangchainListFiles:
 
         content = r'''import json
 
-from __PLURAL_NAME_SNAKE__.tools.tool import Tool, definition
+from __PLURAL_NAME_SNAKE__.tools.tool import Tool
 
 
 class ListFiles(Tool):
-    def definition(self) -> dict:
-        return definition('list_files', 'Lista los hijos inmediatos de un directorio, incluidos los ocultos; no es recursivo.', {'path': 'Directorio; usa . para la raíz del proyecto.'})
 
-    def use(self, arguments: dict | None = None) -> str:
-        arguments = self.validate(arguments)
-        path = self.path(arguments["path"])
+    NAME = "list_files"
+
+    DESCRIPTION = (
+        "Lista los hijos inmediatos de un directorio, "
+        "incluidos los ocultos; no es recursivo. "
+        "Usa . para la raíz del proyecto."
+    )
+
+    def invoke(self, path: str = ".") -> str:
+
+        directory = self.path(path)
+
         entries = [
-            {"name": item.name, "type": "link" if item.is_symlink() else "directory" if item.is_dir() else "file"}
-            for item in sorted(path.iterdir(), key=lambda item: item.name)
+            {
+                "name": item.name,
+                "type": (
+                    "link" if item.is_symlink()
+                    else "directory" if item.is_dir()
+                    else "file"
+                ),
+            }
+            for item in sorted(directory.iterdir(), key=lambda item: item.name)
         ]
-        return json.dumps({"path": str(path), "entries": entries}, ensure_ascii=False)
+
+        return json.dumps(
+            {"path": str(directory), "entries": entries},
+            ensure_ascii=False
+        )
 '''
 
         content = content.replace("__PLURAL_NAME_SNAKE__", plural_name_snake)

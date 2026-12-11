@@ -13,73 +13,69 @@ class PythonLangchainWriteFile:
 
         content = r'''import json
 
-from __PLURAL_NAME_SNAKE__.tools.tool import Tool, definition
+from __PLURAL_NAME_SNAKE__.tools.tool import Tool
 
 
 class WriteFile(Tool):
 
-    def definition(self) -> dict:
-        return definition(
-            "write_file",
-            "Crea o sobrescribe un archivo UTF-8 y crea "
-            "los directorios padre necesarios.",
-            {
-                "path": (
-                    "Ruta absoluta del archivo dentro del proyecto activo. "
-                    "Utiliza el formato de rutas del sistema operativo cliente. "
-                    "No confundas la raíz del proyecto con la raíz del sistema."
-                ),
-                "content": (
-                    "Contenido del archivo. "
-                    "Acepta texto, objetos JSON y listas."
-                ),
-            }
-        )
+    NAME = "write_file"
 
-    def use(self, arguments: dict | None = None) -> str:
+    DESCRIPTION = (
+        "Crea o sobrescribe un archivo UTF-8 y crea "
+        "los directorios padre necesarios. "
+        "Utiliza rutas dentro del proyecto activo y el formato "
+        "de rutas del sistema operativo cliente. "
+        "Acepta texto, objetos JSON y listas como contenido."
+    )
+
+    def invoke(
+        self,
+        path: str,
+        content: str | dict | list,
+    ) -> str:
+        """
+        Crea o actualiza un archivo.
+        """
 
         try:
-            # Convertir objetos y listas antes de validar
-            if isinstance(arguments, dict):
-                content = arguments.get("content")
 
-                if isinstance(content, (dict, list)):
-                    arguments = {
-                        **arguments,
-                        "content": json.dumps(
-                            content,
-                            ensure_ascii=False,
-                            indent=2,
-                        ),
-                    }
+            # Convertir objetos y listas a JSON
+            if isinstance(content, (dict, list)):
 
-            # Validar argumentos
-            arguments = self.validate(arguments)
+                content = json.dumps(
+                    content,
+                    ensure_ascii=False,
+                    indent=2,
+                )
 
-            # Obtener ruta y contenido
-            path = self.path(arguments["path"])
-            content = arguments["content"]
+            # Obtener ruta
+            file_path = self.path(path)
 
             # Comprobar que no sea un directorio
-            if path.is_dir():
+            if file_path.is_dir():
+
                 raise ValueError(
-                    f"La ruta corresponde a un directorio: {path}"
+                    f"La ruta corresponde a un directorio: {file_path}"
                 )
 
             # Comprobar el contenido
             if not isinstance(content, str):
+
                 raise ValueError(
                     "El contenido debe ser una cadena de texto."
                 )
 
             # Comprobar si el archivo existe
-            existed = path.exists()
+            existed = file_path.exists()
 
             # Crear directorios padre
-            path.parent.mkdir(parents=True, exist_ok=True)
+            file_path.parent.mkdir(
+                parents=True,
+                exist_ok=True,
+            )
 
             # Escribir archivo
-            written = path.write_bytes(
+            written = file_path.write_bytes(
                 content.encode("utf-8")
             )
 
@@ -87,7 +83,7 @@ class WriteFile(Tool):
             return json.dumps(
                 {
                     "success": True,
-                    "path": str(path),
+                    "path": str(file_path),
                     "action": "updated" if existed else "created",
                     "bytes_written": written,
                 },
@@ -95,6 +91,7 @@ class WriteFile(Tool):
             )
 
         except Exception as error:
+
             return json.dumps(
                 {
                     "success": False,

@@ -13,18 +13,36 @@ class PythonLangchainReadImage:
 
         content = r'''from pathlib import Path
 
-from langchain_core.tools import (
-    BaseTool,
-    StructuredTool,
-)
-
-from main.llm.ollama_vision import OllamaVision
-from main.helpers.helper_print import HelperPrint
+from __PLURAL_NAME_SNAKE__.tools.tool import Tool
+from __PLURAL_NAME_SNAKE__.llm.ollama_vision import OllamaVision
+from __PLURAL_NAME_SNAKE__.helpers.helper_print import HelperPrint
 
 
-class ReadImage:
+class ReadImage(Tool):
 
-    def __init__(self):
+    NAME = "read_image"
+
+    DESCRIPTION = (
+        "Analiza imágenes utilizando un modelo "
+        "especializado en visión artificial. "
+        "Permite describir fotografías, interpretar "
+        "capturas de pantalla, extraer texto visible, "
+        "analizar gráficos, interfaces y documentos "
+        "en formato de imagen. "
+        "Utiliza esta herramienta cuando el usuario "
+        "solicite interpretar una imagen. "
+        "Recibe la ruta del archivo y una pregunta "
+        "específica sobre su contenido. "
+        "Admite JPG, JPEG, PNG, WEBP, AVIF, BMP, TIFF y GIF. "
+        "Detecta automáticamente el formato real de la imagen."
+    )
+
+    def __init__(
+        self,
+        working_directory: str | Path | None = None,
+    ):
+
+        super().__init__(working_directory)
 
         self.vision: OllamaVision | None = None
 
@@ -41,19 +59,10 @@ class ReadImage:
             question: Pregunta relacionada con la imagen.
         """
 
-        image_path = Path(path).expanduser().resolve()
-
         try:
 
-            # Restringir acceso al proyecto actual
-            project_path = Path.cwd().resolve()
-
-            if not image_path.is_relative_to(project_path):
-
-                return (
-                    "Error: la imagen se encuentra fuera "
-                    "del directorio permitido del proyecto."
-                )
+            # Obtener y validar ruta
+            image_path = self.path(path)
 
             # Inicializar modelo únicamente cuando sea necesario
             if self.vision is None:
@@ -83,38 +92,16 @@ class ReadImage:
 
             return response
 
-        except Exception as e:
+        except Exception as error:
 
-            error = f"Error analizando imagen: {e}"
+            message = f"Error analizando imagen: {error}"
 
-            HelperPrint.print_error(error)
+            HelperPrint.print_error(message)
 
-            return error
-
-    def as_langchain_tool(self) -> BaseTool:
-        """
-        Registra la herramienta en LangChain.
-        """
-
-        return StructuredTool.from_function(
-            func=self.invoke,
-            name="read_image",
-            description=(
-                "Analiza imágenes utilizando un modelo "
-                "especializado en visión artificial. "
-                "Permite describir fotografías, interpretar "
-                "capturas de pantalla, leer texto mediante OCR, "
-                "analizar gráficos, interfaces y documentos "
-                "en formato de imagen. "
-                "Utiliza esta herramienta cuando el usuario "
-                "solicite interpretar una imagen. "
-                "Recibe la ruta del archivo y una pregunta "
-                "específica sobre su contenido. "
-                "Admite JPG, JPEG, PNG y WEBP."
-            ),
-        )
-        
+            return message
 '''
+
+        content = content.replace("__PLURAL_NAME_SNAKE__", plural_name_snake)
 
         # Crear el archivo
         HelperFile.write(

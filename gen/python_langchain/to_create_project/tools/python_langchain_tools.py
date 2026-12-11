@@ -187,84 +187,83 @@ class PythonLangchainTools:
     
         folder_path = os.path.join(full_path, plural_name_snake, "tools")
     
-        content = r'''
-from abc import ABC, abstractmethod
+        content = r'''from abc import ABC, abstractmethod
 from pathlib import Path
-import json
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
+from langchain_core.tools import BaseTool, StructuredTool
 
 
 class Tool(ABC):
-    """Contract shared by tools and adapter for the existing LangChain client."""
-    
-    def __init__(self, working_directory: str | Path | None = None):
-        self.working_directory = Path(working_directory or PROJECT_ROOT).resolve()
+
+    PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
+    NAME: str = ""
+    DESCRIPTION: str = ""
+
+    def __init__(
+        self,
+        working_directory: str | Path | None = None,
+    ):
+        """
+        Inicializa la herramienta.
+        """
+
+        self.working_directory = Path(
+            working_directory or self.PROJECT_ROOT
+        ).expanduser().resolve()
 
     @abstractmethod
-    def definition(self) -> dict:
+    def invoke(self, *args, **kwargs):
+        """
+        Ejecuta la herramienta.
+        """
+
         pass
 
-    @abstractmethod
-    def use(self, arguments: dict | None = None) -> str:
-        pass
+    def path(self, value: str | Path) -> Path:
+        """
+        Resuelve y valida una ruta dentro del proyecto.
+        """
 
-    def path(self, value: str) -> Path:
+        value = str(value)
+
+        if not value.strip():
+            raise ValueError("La ruta no puede estar vacía.")
+
         if "\0" in value or "://" in value:
-            raise ValueError("Solo se admiten rutas locales")
+            raise ValueError("Solo se admiten rutas locales.")
+
         path = Path(value).expanduser()
-        return path if path.is_absolute() else self.working_directory / path
 
-    def validate(self, arguments: dict | None) -> dict:
-        arguments = {} if arguments is None else arguments
-        if not isinstance(arguments, dict):
-            raise ValueError("Los argumentos deben ser un objeto")
-        properties = self.definition()["parameters"]["properties"]
-        if arguments.keys() != properties.keys():
-            raise ValueError("Argumentos esperados: " + ", ".join(properties))
-        for key, value in arguments.items():
-            if not isinstance(value, str) or (key != "content" and not value.strip()):
-                raise ValueError(f"{key} debe ser una cadena" + ("" if key == "content" else " no vacía"))
-        return arguments
+        if not path.is_absolute():
+            path = self.working_directory / path
 
-    def as_langchain_tool(self):
-        from langchain_core.tools import StructuredTool
+        path = path.resolve()
 
-        definition = self.definition()
+        if not path.is_relative_to(self.working_directory):
+            raise PermissionError(
+                "La ruta se encuentra fuera del proyecto."
+            )
 
-        def invoke(**arguments):
+        return path
 
-            tool_name = definition["name"]
+    def as_langchain_tool(self) -> BaseTool:
+        """
+        Convierte la herramienta a LangChain.
+        """
 
-            print(f"\n🔧 Ejecutando tool: {tool_name}")
-            print(f"📥 Argumentos: {json.dumps(arguments, ensure_ascii=False)}")
+        if not self.NAME.strip():
+            raise ValueError("La herramienta debe definir NAME.")
 
-            try:
-                result = self.use(arguments)
-                print(f"✅ Tool finalizada: {tool_name}")
-                return result
-            except Exception as error:
-                return json.dumps({"error": str(error)}, ensure_ascii=False)
+        if not self.DESCRIPTION.strip():
+            raise ValueError("La herramienta debe definir DESCRIPTION.")
 
         return StructuredTool.from_function(
-            func=invoke,
-            name=definition["name"],
-            description=definition["description"],
-            args_schema=definition["parameters"],
-            infer_schema=False,
+            func=self.invoke,
+            name=self.NAME,
+            description=self.DESCRIPTION,
+            infer_schema=True,
         )
-
-
-def definition(name: str, description: str, properties: dict) -> dict:
-    return {
-        "type": "function", "name": name, "description": description,
-        "parameters": {
-            "type": "object",
-            "properties": {key: {"type": "string", "description": text} for key, text in properties.items()},
-            "required": list(properties), "additionalProperties": False,
-        },
-        "strict": True,
-    }
     
 '''
     

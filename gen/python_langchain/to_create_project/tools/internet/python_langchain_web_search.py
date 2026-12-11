@@ -11,37 +11,37 @@ class PythonLangchainWebSearch:
 
         folder_path = os.path.join(full_path, plural_name_snake, "tools", "internet")
 
-        content = r'''
-from ddgs import DDGS
-from __PLURAL_NAME_SNAKE__.tools.tool import Tool, definition
+        content = r'''from ddgs import DDGS
+
+from __PLURAL_NAME_SNAKE__.tools.tool import Tool
 
 
 class WebSearch(Tool):
 
-    def definition(self) -> dict:
-        return definition(
-            "web_search",
-            "Busca información actualizada en Internet. "
-            "Utiliza esta herramienta para noticias, documentación, "
-            "eventos actuales o preguntas que necesiten información "
-            "externa o reciente.",
-            {
-                "query": "Texto que se desea buscar en Internet."
-            }
-        )
+    NAME = "web_search"
 
-    def use(self, arguments: dict | None = None) -> str:
-        arguments = self.validate(arguments)
+    DESCRIPTION = (
+        "Busca información actualizada en Internet. "
+        "Utiliza esta herramienta para noticias, documentación, "
+        "eventos actuales o preguntas que necesiten información "
+        "externa o reciente."
+    )
 
-        query = arguments["query"].strip()
+    def invoke(self, query: str) -> str:
+        """
+        Busca información en Internet.
+        """
+
+        query = query.strip()
 
         if not query:
-            raise ValueError("query no puede estar vacío")
+            raise ValueError("query no puede estar vacío.")
 
         try:
+
             results = DDGS().text(
                 query,
-                max_results=5
+                max_results=5,
             )
 
             if not results:
@@ -50,6 +50,7 @@ class WebSearch(Tool):
             output = []
 
             for item in results:
+
                 output.append(
                     f"Título: {item.get('title', '')}\n"
                     f"URL: {item.get('href', '')}\n"
@@ -59,6 +60,7 @@ class WebSearch(Tool):
             return "\n\n".join(output)
 
         except Exception as error:
+
             return f"Error al buscar en Internet: {error}"
 '''
 

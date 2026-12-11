@@ -11,15 +11,26 @@ class PythonLangchainReadFile:
 
         folder_path = os.path.join(full_path, plural_name_snake, "tools", "files")
 
-        content = r'''from __PLURAL_NAME_SNAKE__.tools.tool import Tool, definition
+        content = r'''from __PLURAL_NAME_SNAKE__.tools.tool import Tool
+
 
 class ReadFile(Tool):
-    def definition(self) -> dict:
-        return definition('read_file', 'Lee un archivo de texto UTF-8. Las rutas relativas parten de la raíz del proyecto.', {'path': 'Ruta del archivo.'})
 
-    def use(self, arguments: dict | None = None) -> str:
-        arguments = self.validate(arguments)
-        return self.path(arguments["path"]).read_text(encoding="utf-8")
+    NAME = "read_file"
+
+    DESCRIPTION = (
+        "Lee un archivo de texto UTF-8. "
+        "Las rutas relativas parten de la raíz del proyecto."
+    )
+
+    def invoke(self, path: str) -> str:
+        """
+        Lee el contenido de un archivo.
+        """
+
+        return self.path(path).read_text(encoding="utf-8")
+        
+        
 '''
 
         content = content.replace("__PLURAL_NAME_SNAKE__", plural_name_snake)

@@ -17,37 +17,36 @@ import signal
 import platform
 import subprocess
 
-from .tool import Tool, definition
+from __PLURAL_NAME_SNAKE__.tools.tool import Tool
 
 
 class RunBash(Tool):
 
     TIMEOUT = 180
 
-    def definition(self) -> dict:
+    SYSTEM = platform.system()
+    SHELL = "PowerShell" if SYSTEM == "Windows" else "Bash"
 
-        is_windows = platform.system() == "Windows"
-        shell = "PowerShell" if is_windows else "Bash"
+    NAME = "run_bash"
 
-        return definition(
-            "run_bash",
-            f"Ejecuta comandos {shell} en el proyecto. "
-            f"Sistema operativo cliente: {platform.system()}. "
-            "Permite crear proyectos, instalar dependencias "
-            "y ejecutar comandos en modo no interactivo. "
-            "Utiliza comandos compatibles con el sistema operativo. "
-            "Tiempo máximo: 180 segundos.",
-            {
-                "command": f"Comando {shell} que se ejecutará."
-            },
-        )
+    DESCRIPTION = (
+        f"Ejecuta comandos {SHELL} en el proyecto. "
+        f"Sistema operativo cliente: {SYSTEM}. "
+        "Permite crear proyectos, instalar dependencias "
+        "y ejecutar comandos en modo no interactivo. "
+        "Utiliza comandos compatibles con el sistema operativo. "
+        f"Tiempo máximo: {TIMEOUT} segundos."
+    )
 
-    def use(self, arguments: dict | None = None) -> str:
+    def invoke(self, command: str) -> str:
+        """
+        Ejecuta un comando en el sistema operativo cliente.
+        """
 
-        arguments = self.validate(arguments)
-        command = arguments["command"]
+        if not command.strip():
+            raise ValueError("El comando no puede estar vacío.")
 
-        is_windows = platform.system() == "Windows"
+        is_windows = self.SYSTEM == "Windows"
 
         # Variables de entorno
         env = os.environ.copy()
@@ -57,6 +56,7 @@ class RunBash(Tool):
 
         # Configurar intérprete según el sistema operativo
         if is_windows:
+
             shell_command = [
                 "powershell.exe",
                 "-NoLogo",
@@ -72,7 +72,9 @@ class RunBash(Tool):
                     + command
                 ),
             ]
+
         else:
+
             shell_command = [
                 "bash",
                 "-c",
@@ -95,6 +97,7 @@ class RunBash(Tool):
             timed_out = False
 
             try:
+
                 stdout, stderr = process.communicate(
                     timeout=self.TIMEOUT
                 )
@@ -124,21 +127,26 @@ class RunBash(Tool):
                 else:
 
                     try:
+
                         os.killpg(
                             process.pid,
                             signal.SIGKILL,
                         )
+
                     except ProcessLookupError:
                         pass
 
                 stdout, stderr = process.communicate()
 
+            # Devolver resultado
             return json.dumps(
                 {
                     "command": command,
-                    "os": platform.system(),
-                    "shell": "PowerShell" if is_windows else "Bash",
-                    "working_directory": str(self.working_directory),
+                    "os": self.SYSTEM,
+                    "shell": self.SHELL,
+                    "working_directory": str(
+                        self.working_directory
+                    ),
                     "stdout": stdout.decode(
                         "utf-8", errors="replace"
                     ),
@@ -160,13 +168,16 @@ class RunBash(Tool):
             return json.dumps(
                 {
                     "command": command,
-                    "os": platform.system(),
+                    "os": self.SYSTEM,
                     "success": False,
                     "error": str(error),
                 },
                 ensure_ascii=False,
             )
 '''
+
+        
+        content = content.replace("__PLURAL_NAME_SNAKE__", plural_name_snake)
 
         # Crear el archivo
         HelperFile.write(

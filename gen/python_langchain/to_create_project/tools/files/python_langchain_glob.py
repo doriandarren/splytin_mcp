@@ -11,20 +11,45 @@ class PythonLangchainGlob:
 
         folder_path = os.path.join(full_path, plural_name_snake, "tools", "files")
 
-        content = r'''
-import json
+        content = r'''import json
 import glob
-from __PLURAL_NAME_SNAKE__.tools.tool import Tool, definition
+
+from pathlib import Path
+from __PLURAL_NAME_SNAKE__.tools.tool import Tool
 
 
 class Glob(Tool):
-    def definition(self) -> dict:
-        return definition('glob', 'Busca rutas con patrones *, ? y []. ** no es recursivo; los nombres ocultos requieren un punto explícito.', {'pattern': 'Patrón relativo a la raíz o absoluto, por ejemplo tools/*.py.'})
 
-    def use(self, arguments: dict | None = None) -> str:
-        arguments = self.validate(arguments)
-        paths = sorted(glob.glob(str(self.path(arguments["pattern"]))))
-        return json.dumps({"paths": paths}, ensure_ascii=False)
+    NAME = "glob"
+
+    DESCRIPTION = (
+        "Busca rutas con patrones *, ? y []. "
+        "** no es recursivo. "
+        "Los nombres ocultos requieren un punto explícito. "
+        "Las rutas relativas parten de la raíz del proyecto."
+    )
+
+    def invoke(self, pattern: str) -> str:
+        """
+        Busca archivos mediante un patrón.
+        """
+
+        pattern_path = self.path(pattern)
+
+        paths = []
+
+        for match in glob.glob(str(pattern_path)):
+
+            resolved_path = Path(match).resolve()
+
+            if resolved_path.is_relative_to(self.working_directory):
+
+                paths.append(match)
+
+        return json.dumps(
+            {"paths": sorted(paths)},
+            ensure_ascii=False
+        )
 '''
 
         content = content.replace("__PLURAL_NAME_SNAKE__", plural_name_snake)
