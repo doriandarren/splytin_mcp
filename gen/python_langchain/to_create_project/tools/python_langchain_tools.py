@@ -3,6 +3,7 @@ from gen.python_langchain.to_create_project.tools.images.python_langchain_read_i
 from gen.python_langchain.to_create_project.tools.files.python_langchain_glob import PythonLangchainGlob
 from gen.python_langchain.to_create_project.tools.files.python_langchain_list_files import PythonLangchainListFiles
 from gen.python_langchain.to_create_project.tools.files.python_langchain_read_file import PythonLangchainReadFile
+from gen.python_langchain.to_create_project.tools.images.python_langchain_test_image import PythonLangchainTestImage
 from gen.python_langchain.to_create_project.tools.pdf.python_langchain_compress_pdf import PythonLangchainCompressPdf
 from gen.python_langchain.to_create_project.tools.pdf.python_langchain_create_pdf import PythonLangchainCreatePdf
 from gen.python_langchain.to_create_project.tools.pdf.python_langchain_delete_pdf import PythonLangchainDeletePdf
@@ -20,6 +21,7 @@ from gen.python_langchain.to_create_project.tools.internet.python_langchain_web_
 from gen.python_langchain.to_create_project.tools.files.python_langchain_write_file import PythonLangchainWriteFile
 from gen.python_langchain.to_create_project.tools.pdf.python_langchain_rotate_pdf import PythonLangchainRotatePdf
 from gen.python_langchain.to_create_project.tools.pdf.python_langchain_split_pdf import PythonLangchainSplitPdf
+from gen.python_langchain.to_create_project.tools.pdf.python_langchain_test_pdf import PythonLangchainTestPdf
 from gen.python_langchain.to_create_project.tools.pdf.python_langchain_update_pdf import PythonLangchainUpdatePdf
 from helpers.helper_file import HelperFile
 
@@ -79,7 +81,7 @@ class PythonLangchainTools:
         
         
         #========================================
-        # PDF
+        # WEB SEARCH
         #========================================
         # Web Search 
         obj = PythonLangchainWebSearch()
@@ -91,15 +93,24 @@ class PythonLangchainTools:
         #========================================
         # IMAGE
         #========================================
+        # Add File Image
+        obj = PythonLangchainTestImage()
+        obj.invoke(full_path, plural_name_snake)
+        
         # Read Image
         obj = PythonLangchainReadImage()
         obj.invoke(full_path, plural_name_snake)
         
         
         
+        
         #========================================
         # PDF
         #========================================
+        
+        # Add File PDF
+        obj = PythonLangchainTestPdf()
+        obj.invoke(full_path, plural_name_snake)
         
         # Helper PDF
         obj = PythonLangchainHelperPdf()
