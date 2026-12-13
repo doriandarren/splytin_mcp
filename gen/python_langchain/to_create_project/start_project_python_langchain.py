@@ -18,6 +18,7 @@ from gen.python_langchain.to_create_project.python_langchain_install_package imp
 from gen.python_langchain.to_create_project.python_langchain_prompts import PythonLangchainPrompts
 from gen.python_langchain.to_create_project.python_langchain_readme import PythonLangchainReadme
 from gen.python_langchain.to_create_project.python_langchain_repository import PythonLangchainRepository
+from gen.python_langchain.to_create_project.python_langchain_requirements import PythonLangchainRequirements
 from gen.python_langchain.to_create_project.python_langchain_setting import PythonLangchainSetting
 from gen.python_langchain.to_create_project.python_langchain_storage import PythonLangchainStorage
 from gen.python_langchain.to_create_project.tools.python_langchain_tools import PythonLangchainTools
@@ -280,8 +281,14 @@ class StartProjectPythonLangchain:
         obj = PythonLangchainHelperAgentTools()
         obj.invoke(full_path, plural_name_snake)
         
-
-
-
+        
+        
+        #=====================================
+        # Requirements
+        #=====================================
+        obj = PythonLangchainRequirements()
+        obj.invoke(full_path, venv_python)
+        
+        
         HelperMenu.pause()
 

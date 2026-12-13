@@ -24,7 +24,11 @@ class PythonLangchainInstallPackage:
             "rich",
             "prompt-toolkit",
             "Pillow",
-            "PyMuPDF"
+            "PyMuPDF",
+            "python-docx",
+            "openpyxl",
+            "python-pptx",
+            "httpx",
         ]
 
         HelperPrint.run_command(

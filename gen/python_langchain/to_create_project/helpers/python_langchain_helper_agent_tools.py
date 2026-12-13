@@ -46,6 +46,52 @@ from {plural_name_snake}.tools.pdf.pdf_info import PdfInfo
 
 
 
+# Word
+from {plural_name_snake}.tools.word.create_word import CreateWord
+from {plural_name_snake}.tools.word.read_word import ReadWord
+from {plural_name_snake}.tools.word.update_word import UpdateWord
+from {plural_name_snake}.tools.word.add_word_table import AddWordTable
+
+# Excel
+from {plural_name_snake}.tools.excel.create_excel import CreateExcel
+from {plural_name_snake}.tools.excel.read_excel import ReadExcel
+from {plural_name_snake}.tools.excel.update_excel import UpdateExcel
+from {plural_name_snake}.tools.excel.add_excel_sheet import AddExcelSheet
+from {plural_name_snake}.tools.excel.set_excel_formula import SetExcelFormula
+from {plural_name_snake}.tools.excel.add_excel_chart import AddExcelChart
+
+# PowerPoint
+from {plural_name_snake}.tools.powerpoint.create_powerpoint import CreatePowerpoint
+from {plural_name_snake}.tools.powerpoint.read_powerpoint import ReadPowerpoint
+from {plural_name_snake}.tools.powerpoint.update_powerpoint import UpdatePowerpoint
+
+# CSV
+from {plural_name_snake}.tools.csv.create_csv import CreateCsv
+from {plural_name_snake}.tools.csv.read_csv import ReadCsv
+from {plural_name_snake}.tools.csv.update_csv import UpdateCsv
+from {plural_name_snake}.tools.csv.analyze_csv import AnalyzeCsv
+
+# ZIP
+from {plural_name_snake}.tools.zip.create_zip import CreateZip
+from {plural_name_snake}.tools.zip.read_zip import ReadZip
+from {plural_name_snake}.tools.zip.extract_zip import ExtractZip
+
+# JSON
+from {plural_name_snake}.tools.json.create_json import CreateJson
+from {plural_name_snake}.tools.json.read_json import ReadJson
+from {plural_name_snake}.tools.json.update_json import UpdateJson
+
+# XML
+from {plural_name_snake}.tools.xml.create_xml import CreateXml
+from {plural_name_snake}.tools.xml.read_xml import ReadXml
+from {plural_name_snake}.tools.xml.update_xml import UpdateXml
+
+# HTTP
+from {plural_name_snake}.tools.http.http_get import HttpGet
+
+
+
+
 class HelperAgentTools:
 
     @staticmethod
@@ -101,6 +147,74 @@ class HelperAgentTools:
             PdfToImage().as_langchain_tool(),
             ImageToPdf().as_langchain_tool(),
             PdfInfo().as_langchain_tool(),
+            
+            
+            # ==================================================
+            # WORD
+            # ==================================================
+
+            CreateWord().as_langchain_tool(),
+            ReadWord().as_langchain_tool(),
+            UpdateWord().as_langchain_tool(),
+            AddWordTable().as_langchain_tool(),
+
+            # ==================================================
+            # EXCEL
+            # ==================================================
+
+            CreateExcel().as_langchain_tool(),
+            ReadExcel().as_langchain_tool(),
+            UpdateExcel().as_langchain_tool(),
+            AddExcelSheet().as_langchain_tool(),
+            SetExcelFormula().as_langchain_tool(),
+            AddExcelChart().as_langchain_tool(),
+
+            # ==================================================
+            # POWERPOINT
+            # ==================================================
+
+            CreatePowerpoint().as_langchain_tool(),
+            ReadPowerpoint().as_langchain_tool(),
+            UpdatePowerpoint().as_langchain_tool(),
+
+            # ==================================================
+            # CSV
+            # ==================================================
+
+            CreateCsv().as_langchain_tool(),
+            ReadCsv().as_langchain_tool(),
+            UpdateCsv().as_langchain_tool(),
+            AnalyzeCsv().as_langchain_tool(),
+
+            # ==================================================
+            # ZIP
+            # ==================================================
+
+            CreateZip().as_langchain_tool(),
+            ReadZip().as_langchain_tool(),
+            ExtractZip().as_langchain_tool(),
+
+            # ==================================================
+            # JSON
+            # ==================================================
+
+            CreateJson().as_langchain_tool(),
+            ReadJson().as_langchain_tool(),
+            UpdateJson().as_langchain_tool(),
+
+            # ==================================================
+            # XML
+            # ==================================================
+
+            CreateXml().as_langchain_tool(),
+            ReadXml().as_langchain_tool(),
+            UpdateXml().as_langchain_tool(),
+
+            # ==================================================
+            # HTTP
+            # ==================================================
+
+            HttpGet().as_langchain_tool(),
 
         ]
 '''
